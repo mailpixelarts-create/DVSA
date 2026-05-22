@@ -1,0 +1,1405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Divya Jivan Siddha Ashram</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400;1,600&family=Cormorant+SC:wght@300;400;600&family=Outfit:wght@200;300;400;500&family=Hind:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+/* ════════════════════════════════════════
+   RESET
+════════════════════════════════════════ */
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{overflow-x:hidden;cursor:none}
+a{text-decoration:none;color:inherit}
+img{display:block;max-width:100%}
+ul{list-style:none}
+button{background:none;border:none;cursor:none;font:inherit}
+input,textarea,select{font:inherit}
+
+/* ════════════════════════════════════════
+   TOKENS
+════════════════════════════════════════ */
+:root{
+  --void:#0A0805; --void2:#0F0C09;
+  --forest:#3D4A35; --forest2:#2E3828; --ash:#1A1F16; --smoke:#1E1710;
+  --gold:#C4A96B; --gold-hi:#E2C97E; --gold-lo:#8A7450;
+  --gold-ghost:rgba(196,169,107,.12); --gold-border:rgba(196,169,107,.2);
+  --paper:#F5EDD8; --paper-dim:rgba(245,237,216,.55); --paper-ghost:rgba(245,237,216,.08);
+  --signal:#AE431E;
+  --display:'Cormorant Garamond',serif; --sc:'Cormorant SC',serif;
+  --body:'Hind',sans-serif; --ui:'Outfit',sans-serif;
+  --t-xs:clamp(.7rem,1.2vw,.8rem); --t-sm:clamp(.85rem,1.6vw,.95rem);
+  --t-base:clamp(1rem,2vw,1.1rem); --t-md:clamp(1.1rem,2.5vw,1.35rem);
+  --t-lg:clamp(1.4rem,3.5vw,2.2rem); --t-xl:clamp(2rem,5vw,3.8rem);
+  --t-hero:clamp(3.2rem,8vw,8rem);
+  --expo:cubic-bezier(.16,1,.3,1); --circ:cubic-bezier(.85,0,.15,1);
+}
+
+/* ════════════════════════════════════════
+   BASE
+════════════════════════════════════════ */
+body{background:var(--void);color:var(--paper);font-family:var(--body);font-size:var(--t-base);line-height:1.7;}
+body::before{
+  content:'';position:fixed;inset:0;pointer-events:none;z-index:9500;opacity:.028;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23g)'/%3E%3C/svg%3E");
+}
+
+/* ════════════════════════════════════════
+   CURSOR
+════════════════════════════════════════ */
+#cdot{position:fixed;top:0;left:0;width:8px;height:8px;background:var(--gold);border-radius:50%;pointer-events:none;z-index:9999;transform:translate(-50%,-50%);mix-blend-mode:screen;transition:width .25s,height .25s,opacity .25s;}
+#cring{position:fixed;top:0;left:0;width:34px;height:34px;border:1px solid rgba(196,169,107,.4);border-radius:50%;pointer-events:none;z-index:9998;transform:translate(-50%,-50%);}
+#cdot.big{width:44px;height:44px;opacity:.35;}
+
+/* ════════════════════════════════════════
+   PAGE VEIL
+════════════════════════════════════════ */
+#veil{position:fixed;inset:0;background:var(--void);z-index:8000;pointer-events:none;opacity:1;transition:opacity .5s var(--expo);}
+
+/* ════════════════════════════════════════
+   LOADER
+════════════════════════════════════════ */
+#loader{position:fixed;inset:0;background:var(--void);z-index:7000;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8rem;transition:opacity .6s;}
+#loader.hidden{opacity:0;pointer-events:none;}
+.lp{position:absolute;top:0;bottom:0;width:50%;background:var(--void);z-index:2;transition:transform 1.1s var(--circ);}
+.lp-l{left:0;}.lp-r{right:0;}
+#loader.doors-open .lp-l{transform:translateX(-100%);}
+#loader.doors-open .lp-r{transform:translateX(100%);}
+.loader-mark{position:relative;z-index:3;display:flex;flex-direction:column;align-items:center;gap:1.2rem;opacity:0;animation:fIn .9s var(--expo) .4s forwards;}
+.loader-mark svg{width:clamp(70px,11vw,110px);}
+.loader-diya{font-family:var(--sc);font-size:clamp(2.8rem,7vw,5.5rem);font-weight:600;letter-spacing:.35em;color:var(--gold);line-height:1;}
+.loader-sub{font-family:var(--ui);font-size:clamp(.6rem,1.3vw,.78rem);font-weight:200;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-lo);display:flex;align-items:center;gap:.9rem;margin-top:.4rem;}
+.loader-sub::before,.loader-sub::after{content:'';display:block;width:28px;height:.5px;background:var(--gold-lo);}
+.lbar{position:absolute;bottom:0;left:0;right:0;height:1px;background:var(--gold-border);z-index:3;}
+.lbar-f{height:100%;background:var(--gold);width:0;transition:width 2.8s var(--expo);}
+.lskip{position:absolute;bottom:2rem;font-family:var(--ui);font-size:var(--t-xs);font-weight:200;letter-spacing:.35em;text-transform:uppercase;color:var(--gold-lo);opacity:0;animation:fIn .6s ease 2.3s forwards;cursor:none;z-index:4;}
+
+/* ════════════════════════════════════════
+   NAV
+════════════════════════════════════════ */
+#nav{position:fixed;top:0;left:0;right:0;z-index:500;display:flex;align-items:center;justify-content:space-between;padding:1.4rem 4vw;transition:background .5s,padding .4s,border-color .5s;}
+#nav.s{background:rgba(10,8,5,.94);border-bottom:1px solid var(--gold-border);backdrop-filter:blur(18px);padding:1rem 4vw;}
+.nlogo{display:flex;align-items:center;gap:.85rem;}
+.nlogo svg{width:32px;filter:drop-shadow(0 0 5px rgba(196,169,107,.2));}
+.nlogo-name{font-family:var(--sc);font-size:clamp(.78rem,1.4vw,.92rem);font-weight:600;letter-spacing:.18em;color:var(--gold);line-height:1;}
+.nlogo-sub{font-family:var(--ui);font-size:.57rem;font-weight:200;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lo);margin-top:.2rem;}
+.nright{display:flex;align-items:center;gap:1.8rem;}
+.lsw{display:flex;align-items:center;gap:.4rem;font-family:var(--ui);font-size:var(--t-xs);font-weight:300;}
+.lb{color:var(--gold-lo);padding:.18rem .32rem;border-bottom:1px solid transparent;transition:color .25s,border-color .25s;cursor:none;}
+.lb.on{color:var(--gold);border-bottom-color:var(--gold);}
+.lb:hover{color:var(--gold);}
+.ls{color:var(--gold-lo);opacity:.35;}
+.mbtn{width:42px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:none;}
+.mbtn span{display:block;height:.5px;background:var(--gold);transition:width .3s var(--expo),transform .4s var(--expo),opacity .3s;}
+.mbtn span:nth-child(1){width:26px;}.mbtn span:nth-child(2){width:18px;}.mbtn span:nth-child(3){width:22px;}
+.mbtn:hover span{width:26px!important;}
+.mbtn.open span:nth-child(1){transform:translateY(6.5px) rotate(45deg);width:26px;}
+.mbtn.open span:nth-child(2){opacity:0;}
+.mbtn.open span:nth-child(3){transform:translateY(-6.5px) rotate(-45deg);width:26px;}
+
+/* ════════════════════════════════════════
+   MEGA MENU
+════════════════════════════════════════ */
+#mm{position:fixed;inset:0;background:rgba(10,8,5,.98);z-index:400;display:flex;flex-direction:column;align-items:center;justify-content:center;opacity:0;pointer-events:none;transition:opacity .55s var(--expo);overflow-y:auto;padding:5.5rem 4vw 3rem;gap:1.8rem;}
+#mm.open{opacity:1;pointer-events:all;}
+.mm-head{text-align:center;}
+.mm-ttl{font-family:var(--display);font-size:clamp(1.1rem,2.5vw,1.8rem);font-weight:300;font-style:italic;color:var(--gold);letter-spacing:.08em;}
+.mm-rl{width:90px;height:.5px;background:linear-gradient(to right,transparent,var(--gold-lo),transparent);margin:.55rem auto;}
+.mm-sb{font-family:var(--ui);font-size:var(--t-xs);font-weight:200;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lo);}
+.mm-lang{display:flex;gap:1.5rem;}
+.mm-lang a{font-family:var(--ui);font-size:var(--t-sm);font-weight:300;letter-spacing:.22em;text-transform:uppercase;color:var(--gold-lo);transition:color .25s;cursor:none;}
+.mm-lang a.on{color:var(--gold);}
+.mm-lang a:hover{color:var(--gold);}
+.mmg{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:1080px;border:.5px solid var(--gold-border);}
+.mmg2{display:grid;grid-template-columns:repeat(4,1fr);width:100%;max-width:1080px;border:.5px solid var(--gold-border);border-top:none;}
+.mmc{padding:1.6rem 1.5rem;border-right:.5px solid var(--gold-border);opacity:0;transform:translateY(18px);transition:opacity .5s var(--expo),transform .5s var(--expo);}
+.mmc:last-child{border-right:none;}
+#mm.open .mmc{opacity:1;transform:none;}
+#mm.open .mmg .mmc:nth-child(1){transition-delay:.12s;}
+#mm.open .mmg .mmc:nth-child(2){transition-delay:.19s;}
+#mm.open .mmg .mmc:nth-child(3){transition-delay:.26s;}
+#mm.open .mmg .mmc:nth-child(4){transition-delay:.33s;}
+#mm.open .mmg2 .mmc:nth-child(1){transition-delay:.4s;}
+#mm.open .mmg2 .mmc:nth-child(2){transition-delay:.47s;}
+#mm.open .mmg2 .mmc:nth-child(3){transition-delay:.54s;}
+#mm.open .mmg2 .mmc:nth-child(4){transition-delay:.61s;}
+.mmc-h{font-family:var(--sc);font-size:var(--t-xs);font-weight:600;letter-spacing:.35em;text-transform:uppercase;color:var(--gold);margin-bottom:.9rem;padding-bottom:.55rem;border-bottom:.5px solid var(--gold-border);display:flex;align-items:center;gap:.45rem;}
+.mmc-links{display:flex;flex-direction:column;gap:.45rem;}
+.mmc-links a{font-family:var(--ui);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);letter-spacing:.04em;transition:color .25s,padding-left .3s var(--expo);}
+.mmc-links a:hover{color:var(--gold);padding-left:.4rem;}
+.mmc-links a.cur{color:var(--gold);}
+.mm-close{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.35em;text-transform:uppercase;color:var(--void);background:var(--gold);padding:.82rem 2.6rem;cursor:none;border-radius:1px;opacity:0;transform:translateY(10px);transition:opacity .45s var(--expo) .65s,transform .45s var(--expo) .65s,background .3s,letter-spacing .4s;}
+#mm.open .mm-close{opacity:1;transform:none;}
+.mm-close:hover{background:var(--gold-hi);letter-spacing:.5em;}
+
+/* ════════════════════════════════════════
+   SHARED SECTION STYLES
+════════════════════════════════════════ */
+.wrap{max-width:1200px;margin:0 auto;padding:clamp(4rem,10vw,8rem) 4vw;}
+.wrap-sm{max-width:900px;margin:0 auto;padding:clamp(4rem,10vw,8rem) 4vw;}
+.eyebrow{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.5em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.7rem;}
+.sh{font-family:var(--display);font-size:var(--t-xl);font-weight:300;line-height:1.05;letter-spacing:.02em;color:var(--paper);margin-bottom:1.2rem;}
+.sh em{font-style:italic;color:var(--gold);}
+.slead{font-family:var(--body);font-size:var(--t-md);font-weight:300;color:var(--paper-dim);line-height:1.9;max-width:52ch;}
+.sbody{font-family:var(--body);font-size:var(--t-base);font-weight:300;color:var(--paper-dim);line-height:1.85;}
+.btn-p{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--void);background:var(--gold);padding:.88rem 2.4rem;border-radius:1px;display:inline-block;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.btn-p::before{content:'';position:absolute;inset:0;background:var(--gold-hi);transform:scaleX(0);transform-origin:right;transition:transform .45s var(--expo);z-index:0;}
+.btn-p:hover::before{transform:scaleX(1);transform-origin:left;}
+.btn-p>*,.btn-p{position:relative;z-index:1;}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 10px 28px rgba(196,169,107,.22);}
+.btn-g{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold);border:.5px solid var(--gold-border);padding:.88rem 2.4rem;border-radius:1px;display:inline-block;transition:background .3s,border-color .3s,transform .3s;}
+.btn-g:hover{background:var(--gold-ghost);border-color:var(--gold);transform:translateY(-2px);}
+[data-r]{opacity:0;transform:translateY(26px);transition:opacity .95s var(--expo),transform .95s var(--expo);}
+[data-r].on{opacity:1;transform:none;}
+[data-r][data-d="1"]{transition-delay:.1s;}[data-r][data-d="2"]{transition-delay:.22s;}
+[data-r][data-d="3"]{transition-delay:.34s;}[data-r][data-d="4"]{transition-delay:.46s;}
+[data-r][data-d="5"]{transition-delay:.58s;}
+.divider{width:50px;height:.5px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:1.5rem 0;}
+.tag{font-family:var(--ui);font-size:calc(var(--t-xs)*.88);font-weight:400;letter-spacing:.18em;text-transform:uppercase;padding:.22rem .75rem;border-radius:1px;}
+.tag-gold{color:var(--void);background:var(--gold);}
+.tag-outline{color:var(--gold);border:.5px solid var(--gold-border);}
+.tag-forest{color:var(--paper-dim);background:var(--forest2);border:.5px solid var(--gold-border);}
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;}
+.three-col{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;}
+.four-col{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+@media(max-width:900px){.two-col{grid-template-columns:1fr;}.three-col{grid-template-columns:1fr 1fr;}.four-col{grid-template-columns:1fr 1fr;}}
+@media(max-width:580px){.three-col,.four-col{grid-template-columns:1fr;}}
+
+/* ════════════════════════════════════════
+   PAGE HERO
+════════════════════════════════════════ */
+.page-hero{min-height:55vh;background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;text-align:center;padding:12vh 4vw 5vh;position:relative;overflow:hidden;}
+.ph-arch{position:absolute;top:50%;left:50%;transform:translate(-50%,-55%);width:clamp(180px,32vmin,360px);opacity:.055;}
+.ph-eye{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.8rem;position:relative;z-index:1;}
+.ph-title{font-family:var(--display);font-size:var(--t-hero);font-weight:300;line-height:.95;letter-spacing:.04em;color:var(--paper);position:relative;z-index:1;}
+.ph-title em{font-style:italic;color:var(--gold);}
+.ph-rule{width:50px;height:.5px;background:linear-gradient(to right,transparent,var(--gold),transparent);margin:1.4rem auto 0;position:relative;z-index:1;}
+
+/* ════════════════════════════════════════
+   TICKER
+════════════════════════════════════════ */
+.ticker{background:var(--gold);padding:.55rem 0;overflow:hidden;}
+.ttrack{display:flex;width:max-content;animation:tkr 42s linear infinite;}
+.ttrack span{font-family:var(--ui);font-size:var(--t-xs);font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--void);padding:0 2rem;white-space:nowrap;}
+.ttrack .sep{opacity:.38;}
+
+/* ════════════════════════════════════════
+   FOOTER
+════════════════════════════════════════ */
+footer{background:var(--void);border-top:.5px solid var(--gold-border);}
+.foot-inner{max-width:1200px;margin:0 auto;padding:3rem 4vw 2rem;display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:3vw;}
+.fbn{font-family:var(--sc);font-size:var(--t-md);font-weight:600;letter-spacing:.18em;color:var(--gold);margin-bottom:.3rem;}
+.fbs{font-family:var(--ui);font-size:var(--t-xs);font-weight:200;letter-spacing:.28em;text-transform:uppercase;color:var(--gold-lo);}
+.ftag{font-family:var(--display);font-size:var(--t-sm);font-style:italic;font-weight:300;color:var(--paper-dim);margin-top:.9rem;line-height:1.7;}
+.fch{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.9rem;}
+.flinks{display:flex;flex-direction:column;gap:.4rem;}
+.flinks a{font-family:var(--ui);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);transition:color .25s,padding-left .28s var(--expo);}
+.flinks a:hover{color:var(--gold);padding-left:.3rem;}
+.fbot{max-width:1200px;margin:0 auto;padding:1.1rem 4vw;border-top:.5px solid var(--gold-border);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:.8rem;}
+.fcopy{font-family:var(--ui);font-size:var(--t-xs);font-weight:200;letter-spacing:.08em;color:rgba(196,169,107,.28);}
+.fom{font-family:var(--display);font-size:var(--t-sm);font-weight:300;color:var(--gold-lo);font-style:italic;}
+@media(max-width:900px){.foot-inner{grid-template-columns:1fr 1fr;}}
+@media(max-width:560px){.foot-inner{grid-template-columns:1fr;}}
+
+/* ════════════════════════════════════════
+   HOME PAGE
+════════════════════════════════════════ */
+.hero{min-height:100vh;background:var(--void);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:0 4vw;position:relative;overflow:hidden;}
+.hero-arch-bg{position:absolute;top:50%;left:50%;transform:translate(-50%,-52%);width:clamp(280px,44vmin,540px);opacity:.055;}
+.hero-radiate{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:88vmin;opacity:.04;}
+.hero-content{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:1.5rem;max-width:880px;}
+.h-eye{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.55em;text-transform:uppercase;color:var(--gold-lo);opacity:0;animation:fUp .9s var(--expo) 4.1s forwards;}
+.h-title{font-family:var(--display);font-size:var(--t-hero);font-weight:300;letter-spacing:.06em;line-height:.93;color:var(--paper);opacity:0;animation:fUp 1.1s var(--expo) 4.3s forwards;}
+.h-title em{font-style:italic;color:var(--gold);font-weight:300;}
+.h-rule{width:55px;height:.5px;background:linear-gradient(to right,transparent,var(--gold),transparent);opacity:0;animation:fIn 1s ease 4.7s forwards;}
+.h-tagwrap{min-height:3.2em;display:flex;align-items:center;justify-content:center;opacity:0;animation:fIn .9s ease 4.9s forwards;position:relative;width:100%;}
+.h-tag{position:absolute;font-family:var(--display);font-size:var(--t-md);font-weight:300;font-style:italic;color:var(--paper-dim);opacity:0;transition:opacity .7s,transform .7s var(--expo);transform:translateY(8px);text-align:center;max-width:50ch;}
+.h-tag.act{opacity:1;transform:none;}
+.h-btns{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center;opacity:0;animation:fUp .9s var(--expo) 5.1s forwards;}
+.h-scroll{position:absolute;bottom:2.2rem;left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:.5rem;opacity:0;animation:fIn 1s ease 5.5s forwards;}
+.h-scroll-lbl{font-family:var(--ui);font-size:.58rem;font-weight:200;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lo);}
+.h-scroll-line{width:.5px;height:46px;background:linear-gradient(to bottom,var(--gold),transparent);animation:spulse 2.2s ease-in-out infinite;}
+
+/* About strip */
+.about-strip{background:var(--void2);}
+.about-frame{width:100%;max-width:400px;aspect-ratio:.75;background:var(--smoke);border:.5px solid var(--gold-border);position:relative;display:flex;align-items:center;justify-content:center;overflow:hidden;}
+.about-frame::before{content:'';position:absolute;top:-10%;left:50%;transform:translateX(-50%);width:68%;aspect-ratio:1;border-radius:50% 50% 0 0;border:.5px solid var(--gold-border);border-bottom:none;}
+.about-frame-inner{text-align:center;padding:2rem;}
+.about-glyph{font-family:var(--display);font-size:7rem;font-weight:300;color:var(--gold);opacity:.14;line-height:1;}
+.about-lbl{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lo);margin-top:.8rem;}
+.stats-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--gold-border);margin-top:2.5rem;border:.5px solid var(--gold-border);}
+.stat{background:var(--smoke);padding:1.3rem 1.1rem;}
+.stat-n{font-family:var(--display);font-size:var(--t-xl);font-weight:300;color:var(--gold);line-height:1;letter-spacing:-.01em;margin-bottom:.2rem;}
+.stat-l{font-family:var(--ui);font-size:var(--t-xs);font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--paper-dim);}
+
+/* Sadhana preview */
+.sadh-sec{background:var(--forest);position:relative;overflow:hidden;}
+.sadh-sec::before{content:'';position:absolute;top:-150px;right:-150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,169,107,.06) 0%,transparent 70%);pointer-events:none;}
+.sadh-head{display:grid;grid-template-columns:1fr 1fr;gap:4vw;align-items:end;margin-bottom:3.5rem;}
+@media(max-width:700px){.sadh-head{grid-template-columns:1fr;}}
+.sadh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gold-border);border:.5px solid var(--gold-border);}
+@media(max-width:760px){.sadh-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:480px){.sadh-grid{grid-template-columns:1fr;}}
+.sc{background:var(--forest2);padding:2.2rem 1.8rem;position:relative;overflow:hidden;transition:background .4s;}
+.sc:hover{background:var(--ash);}
+.sc::after{content:'';position:absolute;top:0;left:0;bottom:0;width:2px;background:var(--gold);transform:scaleY(0);transform-origin:bottom;transition:transform .5s var(--expo);}
+.sc:hover::after{transform:scaleY(1);}
+.sc-num{font-family:var(--display);font-size:3.5rem;font-weight:300;color:var(--gold);opacity:.12;line-height:1;letter-spacing:-.02em;}
+.sc-ico{font-size:1.7rem;margin:.5rem 0 .7rem;display:block;}
+.sc-name{font-family:var(--display);font-size:clamp(1.05rem,2vw,1.4rem);font-weight:400;color:var(--paper);line-height:1.2;margin-bottom:.7rem;}
+.sc-name em{font-style:italic;color:var(--gold);}
+.sc-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.8;}
+
+/* Events preview */
+.ev-sec{background:var(--void);}
+.ev-layout{display:grid;grid-template-columns:1fr 1.8fr;gap:6vw;align-items:start;}
+@media(max-width:760px){.ev-layout{grid-template-columns:1fr;}}
+.ev-list{display:flex;flex-direction:column;}
+.evi{display:grid;grid-template-columns:62px 1fr auto;gap:1.4rem;align-items:center;padding:1.3rem 0;border-bottom:.5px solid var(--gold-border);transition:opacity .3s;}
+.evi:first-child{border-top:.5px solid var(--gold-border);}
+.evi:hover .evi-name{color:var(--gold);}
+.evi-day{font-family:var(--display);font-size:2rem;font-weight:300;color:var(--gold);line-height:1;text-align:center;}
+.evi-mo{font-family:var(--ui);font-size:var(--t-xs);font-weight:200;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lo);text-align:center;}
+.evi-name{font-family:var(--display);font-size:var(--t-md);font-weight:400;color:var(--paper);margin-bottom:.2rem;transition:color .3s;}
+.evi-sub{font-family:var(--ui);font-size:var(--t-xs);font-weight:300;color:var(--paper-dim);}
+@media(max-width:500px){.evi{grid-template-columns:52px 1fr;} .evi .tag{display:none;}}
+
+/* Books preview */
+.books-sec{background:var(--forest);}
+.book-card{background:var(--forest2);border:.5px solid var(--gold-border);border-radius:2px;overflow:hidden;transition:transform .4s var(--expo),box-shadow .4s;}
+.book-card:hover{transform:translateY(-6px);box-shadow:0 18px 45px rgba(0,0,0,.45);}
+.book-cover{aspect-ratio:.72;background:var(--ash);display:flex;align-items:center;justify-content:center;border-bottom:.5px solid var(--gold-border);position:relative;overflow:hidden;}
+.book-cover-in{width:65%;aspect-ratio:.72;border:.5px solid var(--gold-border);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;padding:1.2rem .8rem;position:relative;}
+.book-cover-in::before{content:'';position:absolute;top:-28%;left:50%;transform:translateX(-50%);width:65%;aspect-ratio:1;border-radius:50% 50% 0 0;border:.5px solid var(--gold-border);border-bottom:none;}
+.book-ico{font-size:2.2rem;opacity:.35;margin-top:1rem;}
+.book-ctitle{font-family:var(--display);font-size:clamp(.85rem,1.4vw,1.1rem);font-weight:400;color:var(--paper);text-align:center;line-height:1.3;}
+.book-info{padding:1.1rem 1rem;}
+.book-cat{font-family:var(--ui);font-size:calc(var(--t-xs)*.85);font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.4rem;}
+.book-name{font-family:var(--display);font-size:var(--t-md);font-weight:400;color:var(--paper);line-height:1.3;margin-bottom:.5rem;}
+.book-langs{display:flex;gap:.35rem;flex-wrap:wrap;}
+.blang{font-family:var(--ui);font-size:.58rem;font-weight:300;letter-spacing:.18em;color:var(--gold-lo);border:.5px solid var(--gold-border);padding:.12rem .45rem;}
+
+/* Diksha CTA */
+.diksha-cta{background:var(--void);text-align:center;position:relative;overflow:hidden;}
+.diksha-cta::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 50%,rgba(196,169,107,.07) 0%,transparent 65%);pointer-events:none;}
+.dct-inner{max-width:680px;margin:0 auto;padding:clamp(5rem,12vw,9rem) 4vw;position:relative;z-index:1;}
+.dct-ico{font-size:2.8rem;opacity:.38;display:block;margin-bottom:1.2rem;}
+.dct-title{font-family:var(--display);font-size:clamp(2.4rem,6vw,5.2rem);font-weight:300;line-height:1.05;letter-spacing:.04em;color:var(--paper);margin-bottom:1.5rem;}
+.dct-title em{font-style:italic;color:var(--gold);}
+.dct-body{font-family:var(--body);font-size:var(--t-md);font-weight:300;color:var(--paper-dim);line-height:1.9;margin-bottom:2.8rem;max-width:44ch;margin-left:auto;margin-right:auto;}
+.dct-rule{width:55px;height:.5px;background:linear-gradient(to right,transparent,var(--gold-lo),transparent);margin:0 auto 2.8rem;}
+
+/* ════════════════════════════════════════
+   ABOUT PAGE
+════════════════════════════════════════ */
+.about-pg{background:var(--void2);}
+.guru-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:6vw;align-items:start;}
+@media(max-width:800px){.guru-grid{grid-template-columns:1fr;}}
+.guru-photo{width:100%;max-width:420px;aspect-ratio:.8;background:var(--smoke);border:.5px solid var(--gold-border);position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;}
+.guru-photo::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);width:80%;aspect-ratio:1;border-radius:50% 50% 0 0;border:.5px solid var(--gold-border);border-bottom:none;top:-8%;}
+.guru-placeholder{text-align:center;padding:2rem;}
+.guru-glyph{font-family:var(--display);font-size:6rem;font-weight:300;color:var(--gold);opacity:.18;line-height:1;}
+.guru-photo-lbl{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.4em;text-transform:uppercase;color:var(--gold-lo);margin-top:1rem;}
+.timeline{display:flex;flex-direction:column;gap:0;margin-top:3rem;}
+.timeline-item{display:grid;grid-template-columns:80px 1fr;gap:1.5rem;padding:1.5rem 0;border-bottom:.5px solid var(--gold-border);}
+.timeline-item:first-child{border-top:.5px solid var(--gold-border);}
+.t-year{font-family:var(--display);font-size:var(--t-lg);font-weight:300;color:var(--gold);line-height:1;}
+.t-label{font-family:var(--display);font-size:var(--t-md);font-weight:400;color:var(--paper);margin-bottom:.3rem;}
+.t-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.8;}
+.philos-sec{background:var(--forest);}
+.philos-quote{font-family:var(--display);font-size:clamp(1.8rem,4vw,3.2rem);font-weight:300;font-style:italic;color:var(--paper);line-height:1.35;max-width:26ch;margin-bottom:1.5rem;}
+.philos-quote em{color:var(--gold);}
+
+/* ════════════════════════════════════════
+   SHOP PAGE
+════════════════════════════════════════ */
+.shop-pg{background:var(--void2);}
+.shop-filters{display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:3rem;}
+.filter-btn{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:var(--gold-lo);border:.5px solid var(--gold-border);padding:.5rem 1.2rem;border-radius:1px;cursor:none;transition:color .25s,border-color .25s,background .25s;}
+.filter-btn.on,.filter-btn:hover{color:var(--void);background:var(--gold);border-color:var(--gold);}
+.products-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+@media(max-width:900px){.products-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.products-grid{grid-template-columns:1fr;}}
+.prod-card{background:var(--smoke);border:.5px solid var(--gold-border);border-radius:2px;overflow:hidden;transition:transform .4s var(--expo),box-shadow .4s,border-color .4s;}
+.prod-card:hover{transform:translateY(-5px);box-shadow:0 16px 40px rgba(0,0,0,.4);border-color:rgba(196,169,107,.45);}
+.prod-img{aspect-ratio:1;background:var(--ash);display:flex;align-items:center;justify-content:center;border-bottom:.5px solid var(--gold-border);font-size:2.8rem;position:relative;overflow:hidden;}
+.prod-img::after{content:'';position:absolute;inset:0;background:radial-gradient(circle at 50% 70%,rgba(196,169,107,.08),transparent 65%);}
+.prod-info{padding:1rem;}
+.prod-cat{font-family:var(--ui);font-size:calc(var(--t-xs)*.82);font-weight:300;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;}
+.prod-name{font-family:var(--display);font-size:var(--t-md);font-weight:400;color:var(--paper);line-height:1.25;margin-bottom:.5rem;}
+.prod-note{font-family:var(--ui);font-size:var(--t-xs);font-weight:300;color:var(--paper-dim);margin-bottom:.9rem;}
+.prod-card .btn-g{width:100%;text-align:center;padding:.7rem 1rem;font-size:calc(var(--t-xs)*.92);}
+
+/* ════════════════════════════════════════
+   EVENTS PAGE
+════════════════════════════════════════ */
+.events-pg{background:var(--void2);}
+.event-featured{background:var(--forest);margin-bottom:0;}
+.ef-inner{display:grid;grid-template-columns:1fr 1fr;gap:6vw;align-items:center;}
+@media(max-width:760px){.ef-inner{grid-template-columns:1fr;}}
+.ef-badge-wrap{display:flex;gap:.6rem;margin-bottom:1.2rem;}
+.full-ev-list{display:flex;flex-direction:column;gap:0;}
+.full-ev{display:grid;grid-template-columns:90px 1fr auto;gap:2rem;align-items:start;padding:2rem 0;border-bottom:.5px solid var(--gold-border);}
+.full-ev:first-child{border-top:.5px solid var(--gold-border);}
+@media(max-width:560px){.full-ev{grid-template-columns:70px 1fr;} .full-ev .tag{display:none;}}
+.fev-day{font-family:var(--display);font-size:2.8rem;font-weight:300;color:var(--gold);line-height:1;text-align:center;}
+.fev-mo{font-family:var(--ui);font-size:var(--t-xs);font-weight:200;letter-spacing:.15em;text-transform:uppercase;color:var(--gold-lo);text-align:center;}
+.fev-title{font-family:var(--display);font-size:var(--t-lg);font-weight:400;color:var(--paper);line-height:1.2;margin-bottom:.4rem;}
+.fev-loc{font-family:var(--ui);font-size:var(--t-xs);font-weight:300;color:var(--gold-lo);margin-bottom:.5rem;letter-spacing:.1em;}
+.fev-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.8;max-width:50ch;}
+
+/* ════════════════════════════════════════
+   DIKSHA PAGE
+════════════════════════════════════════ */
+.diksha-pg{background:var(--void2);}
+.levels-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1px;background:var(--gold-border);border:.5px solid var(--gold-border);margin-top:3rem;}
+@media(max-width:700px){.levels-grid{grid-template-columns:1fr;}}
+.level-card{background:var(--smoke);padding:2.5rem 2rem;position:relative;overflow:hidden;transition:background .4s;}
+.level-card:hover{background:var(--ash);}
+.level-num{font-family:var(--display);font-size:5rem;font-weight:300;color:var(--gold);opacity:.1;line-height:1;letter-spacing:-.03em;margin-bottom:.5rem;}
+.level-name{font-family:var(--display);font-size:var(--t-lg);font-weight:400;color:var(--paper);margin-bottom:.5rem;}
+.level-name em{font-style:italic;color:var(--gold);}
+.level-req{font-family:var(--ui);font-size:var(--t-xs);font-weight:300;letter-spacing:.18em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.8rem;}
+.level-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.8;}
+.diksha-form-sec{background:var(--forest);}
+.dform{display:flex;flex-direction:column;gap:1.2rem;max-width:600px;}
+.dform-group{display:flex;flex-direction:column;gap:.4rem;}
+.dform label{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);}
+.dform input,.dform textarea,.dform select{background:var(--forest2);border:.5px solid var(--gold-border);color:var(--paper);font-family:var(--body);font-size:var(--t-base);font-weight:300;padding:.85rem 1rem;border-radius:1px;outline:none;transition:border-color .3s;}
+.dform input:focus,.dform textarea:focus,.dform select:focus{border-color:var(--gold);}
+.dform textarea{resize:vertical;min-height:100px;}
+.dform select option{background:var(--forest2);}
+
+/* ════════════════════════════════════════
+   BOOKS PAGE
+════════════════════════════════════════ */
+.books-pg{background:var(--void2);}
+.books-featured{background:var(--forest);}
+.bf-grid{display:grid;grid-template-columns:1fr 1.5fr;gap:6vw;align-items:center;}
+@media(max-width:760px){.bf-grid{grid-template-columns:1fr;}}
+.bf-cover{width:100%;max-width:320px;aspect-ratio:.72;background:var(--ash);border:.5px solid var(--gold-border);border-radius:2px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.bf-cover::before{content:'';position:absolute;top:-20%;left:50%;transform:translateX(-50%);width:70%;aspect-ratio:1;border-radius:50% 50% 0 0;border:.5px solid var(--gold-border);border-bottom:none;}
+.bf-cover-ico{font-size:3.5rem;opacity:.3;}
+.full-books-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1.2rem;}
+@media(max-width:900px){.full-books-grid{grid-template-columns:repeat(2,1fr);}}
+@media(max-width:500px){.full-books-grid{grid-template-columns:1fr;}}
+.free-sec{background:var(--forest);}
+.free-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gold-border);border:.5px solid var(--gold-border);margin-top:2.5rem;}
+@media(max-width:700px){.free-grid{grid-template-columns:1fr;}}
+.free-item{background:var(--forest2);padding:1.8rem 1.6rem;transition:background .3s;}
+.free-item:hover{background:var(--ash);}
+.free-ico{font-size:1.5rem;margin-bottom:.8rem;}
+.free-title{font-family:var(--display);font-size:var(--t-md);font-weight:400;color:var(--paper);margin-bottom:.4rem;}
+.free-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.7;margin-bottom:1rem;}
+
+/* ════════════════════════════════════════
+   COURSES PAGE
+════════════════════════════════════════ */
+.courses-pg{background:var(--void2);}
+.course-flagship{background:var(--forest);position:relative;overflow:hidden;}
+.course-flagship::before{content:'';position:absolute;top:-100px;right:-100px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(196,169,107,.07),transparent 70%);pointer-events:none;}
+.cf-inner{display:grid;grid-template-columns:1.2fr 1fr;gap:6vw;align-items:center;}
+@media(max-width:780px){.cf-inner{grid-template-columns:1fr;}}
+.cf-badge{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.35em;text-transform:uppercase;color:var(--void);background:var(--gold);padding:.3rem .9rem;border-radius:1px;display:inline-block;margin-bottom:1rem;}
+.cf-duration{font-family:var(--ui);font-size:var(--t-xs);font-weight:300;letter-spacing:.18em;color:var(--gold-lo);margin-bottom:.5rem;}
+.cf-meta{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.5rem;}
+.courses-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1.5rem;margin-top:3rem;}
+@media(max-width:700px){.courses-grid{grid-template-columns:1fr;}}
+.course-card{background:var(--smoke);border:.5px solid var(--gold-border);border-radius:2px;padding:2.2rem 2rem;position:relative;overflow:hidden;transition:border-color .4s,transform .4s,box-shadow .4s;}
+.course-card:hover{border-color:rgba(196,169,107,.5);transform:translateY(-4px);box-shadow:0 16px 38px rgba(0,0,0,.35);}
+.course-card::before{content:attr(data-glyph);position:absolute;top:-.5rem;right:1rem;font-family:var(--display);font-size:6rem;font-weight:300;color:var(--gold);opacity:.06;line-height:1;pointer-events:none;transition:opacity .4s;}
+.course-card:hover::before{opacity:.11;}
+.cc-badge{font-family:var(--ui);font-size:calc(var(--t-xs)*.85);font-weight:400;letter-spacing:.2em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.8rem;}
+.cc-badge::before{content:'';display:inline-block;width:16px;height:.5px;background:var(--gold-lo);vertical-align:middle;margin-right:.5rem;}
+.cc-name{font-family:var(--display);font-size:var(--t-lg);font-weight:400;color:var(--paper);line-height:1.2;margin-bottom:.7rem;}
+.cc-name em{font-style:italic;color:var(--gold);}
+.cc-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.85;margin-bottom:1.4rem;}
+.cc-meta{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem;}
+.cc-link{font-family:var(--sc);font-size:var(--t-xs);font-weight:400;letter-spacing:.25em;text-transform:uppercase;color:var(--gold);display:inline-flex;align-items:center;gap:.4rem;transition:gap .3s;}
+.cc-link:hover{gap:.8rem;}
+.cc-link::after{content:'→';}
+
+/* ════════════════════════════════════════
+   SADHANA PAGE
+════════════════════════════════════════ */
+.sadhana-pg{background:var(--void2);}
+.sadh-filters{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:3.5rem;}
+.full-sadh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--gold-border);border:.5px solid var(--gold-border);}
+@media(max-width:840px){.full-sadh-grid{grid-template-columns:1fr 1fr;}}
+@media(max-width:500px){.full-sadh-grid{grid-template-columns:1fr;}}
+.sadh-card{background:var(--void2);padding:2.2rem 1.8rem;position:relative;overflow:hidden;transition:background .4s;}
+.sadh-card:hover{background:var(--smoke);}
+.sadh-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--expo);}
+.sadh-card:hover::after{transform:scaleX(1);}
+.sadh-card.adv{border-left:2px solid var(--signal);}
+.sadh-warn{font-family:var(--ui);font-size:calc(var(--t-xs)*.8);font-weight:300;letter-spacing:.15em;text-transform:uppercase;color:var(--signal);margin-bottom:.6rem;}
+.sadh-ico{font-size:1.6rem;margin-bottom:.6rem;display:block;}
+.sadh-name{font-family:var(--display);font-size:clamp(1.05rem,1.8vw,1.35rem);font-weight:400;color:var(--paper);line-height:1.25;margin-bottom:.5rem;}
+.sadh-name em{font-style:italic;color:var(--gold);}
+.sadh-meta{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.7rem;}
+.sadh-desc{font-family:var(--body);font-size:var(--t-sm);font-weight:300;color:var(--paper-dim);line-height:1.78;}
+.sadh-cta-band{background:var(--forest);text-align:center;}
+
+/* ════════════════════════════════════════
+   KEYFRAMES
+════════════════════════════════════════ */
+@keyframes fIn{from{opacity:0}to{opacity:1}}
+@keyframes fUp{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+@keyframes tkr{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@keyframes flk{0%,100%{opacity:1;transform:scaleY(1) translateY(0)}25%{opacity:.85;transform:scaleY(.93) translateY(1px)}50%{opacity:1;transform:scaleY(1.04) translateY(-1px)}75%{opacity:.9;transform:scaleY(.96) translateY(.5px)}}
+@keyframes spulse{0%,100%{transform:scaleY(1);opacity:.5}50%{transform:scaleY(1.3);opacity:1}}
+.flame{transform-origin:bottom center;animation:flk 2.5s ease-in-out infinite;}
+</style>
+</head>
+<body>
+
+<!-- CURSOR -->
+<div id="cdot"></div>
+<div id="cring"></div>
+<!-- PAGE VEIL -->
+<div id="veil"></div>
+
+<!-- ════════ LOADER ════════ -->
+<div id="loader">
+  <div class="lp lp-l"></div>
+  <div class="lp lp-r"></div>
+  <div class="loader-mark">
+    <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 240 L30 100 Q30 20 100 20 Q170 20 170 100 L170 240" stroke="#C4A96B" stroke-width="1.2" fill="none"/>
+      <path d="M52 240 L52 108 Q52 50 100 50 Q148 50 148 108 L148 240" stroke="#C4A96B" stroke-width=".5" stroke-opacity=".3" fill="none"/>
+      <rect x="60" y="198" width="80" height="5" stroke="#C4A96B" stroke-width=".8" fill="none"/>
+      <rect x="70" y="190" width="60" height="8" stroke="#C4A96B" stroke-width=".8" fill="none"/>
+      <path d="M75 189 Q100 179 125 189 Q118 197 100 199 Q82 197 75 189Z" stroke="#C4A96B" stroke-width=".9" fill="rgba(196,169,107,.1)"/>
+      <g class="flame">
+        <path d="M100 188 Q95 173 100 157 Q105 173 100 188Z" stroke="#C4A96B" stroke-width=".8" fill="rgba(196,169,107,.18)"/>
+        <ellipse cx="100" cy="166" rx="4" ry="7" fill="#C4A96B" fill-opacity=".55"/>
+        <ellipse cx="100" cy="161" rx="2.4" ry="4.5" fill="#E2C97E" fill-opacity=".75"/>
+      </g>
+      <line x1="100" y1="156" x2="100" y2="114" stroke="#C4A96B" stroke-width=".6" stroke-opacity=".6"/>
+      <line x1="100" y1="157" x2="129" y2="128" stroke="#C4A96B" stroke-width=".55" stroke-opacity=".45"/>
+      <line x1="100" y1="157" x2="71" y2="128" stroke="#C4A96B" stroke-width=".55" stroke-opacity=".45"/>
+      <line x1="100" y1="158" x2="141" y2="151" stroke="#C4A96B" stroke-width=".5" stroke-opacity=".28"/>
+      <line x1="100" y1="158" x2="59" y2="151" stroke="#C4A96B" stroke-width=".5" stroke-opacity=".28"/>
+      <circle cx="100" cy="28" r="2.5" fill="#C4A96B" fill-opacity=".42"/>
+    </svg>
+    <div class="loader-diya">DIVYA</div>
+    <div class="loader-sub">Jivan Siddha Ashram</div>
+  </div>
+  <div class="lbar"><div class="lbar-f" id="lbar-f"></div></div>
+  <div class="lskip" id="lskip">Enter ↓</div>
+</div>
+
+<!-- ════════ NAV ════════ -->
+<nav id="nav">
+  <a href="#" class="nlogo" data-page="home">
+    <svg viewBox="0 0 200 240" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M30 240 L30 100 Q30 20 100 20 Q170 20 170 100 L170 240" stroke="#C4A96B" stroke-width="1.5" fill="none"/>
+      <path d="M75 188 Q100 178 125 188 Q118 196 100 198 Q82 196 75 188Z" stroke="#C4A96B" stroke-width=".9" fill="rgba(196,169,107,.1)"/>
+      <g class="flame">
+        <ellipse cx="100" cy="166" rx="4.5" ry="8" fill="#C4A96B" fill-opacity=".5"/>
+        <ellipse cx="100" cy="161" rx="2.8" ry="5" fill="#E2C97E" fill-opacity=".7"/>
+      </g>
+      <line x1="100" y1="154" x2="100" y2="118" stroke="#C4A96B" stroke-width=".7" stroke-opacity=".6"/>
+      <line x1="100" y1="155" x2="126" y2="129" stroke="#C4A96B" stroke-width=".6" stroke-opacity=".42"/>
+      <line x1="100" y1="155" x2="74" y2="129" stroke="#C4A96B" stroke-width=".6" stroke-opacity=".42"/>
+    </svg>
+    <div>
+      <div class="nlogo-name">Divya Jivan Siddha Ashram</div>
+      <div class="nlogo-sub">Borigumma · Odisha</div>
+    </div>
+  </a>
+  <div class="nright">
+    <div class="lsw">
+      <button class="lb on" data-lang="en">EN</button>
+      <span class="ls">·</span>
+      <button class="lb" data-lang="hi">हि</button>
+      <span class="ls">·</span>
+      <button class="lb" data-lang="od">ଓ</button>
+    </div>
+    <button class="mbtn" id="mbtn"><span></span><span></span><span></span></button>
+  </div>
+</nav>
+
+<!-- ════════ MEGA MENU ════════ -->
+<div id="mm">
+  <div class="mm-head">
+    <div class="mm-ttl" data-i18n="brand">Divya Jivan Siddha Ashram</div>
+    <div class="mm-rl"></div>
+    <div class="mm-sb" data-i18n="tagline">Preserving the ancient flame of Brahma Vidya</div>
+  </div>
+  <div class="mm-lang">
+    <a href="#" data-lang="en" class="on">English</a>
+    <a href="#" data-lang="hi">हिन्दी</a>
+    <a href="#" data-lang="od">ଓଡ଼ିଆ</a>
+  </div>
+  <div class="mmg">
+    <div class="mmc">
+      <div class="mmc-h"><span>🏠</span><span data-i18n="nav-home">Home</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="home">Welcome</a>
+        <a href="#" data-page="about">About the Ashram</a>
+        <a href="#" data-page="about">Guruji &amp; Lineage</a>
+        <a href="#" data-page="about">Mission &amp; Vision</a>
+      </div>
+    </div>
+    <div class="mmc">
+      <div class="mmc-h"><span>🔱</span><span data-i18n="nav-sadhana">Sadhana</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="sadhana">All Sadhanas</a>
+        <a href="#" data-page="sadhana">Das Mahavidya</a>
+        <a href="#" data-page="sadhana">Nav Durga</a>
+        <a href="#" data-page="sadhana">Maa Kali</a>
+        <a href="#" data-page="sadhana">Agni Tattva</a>
+        <a href="#" data-page="sadhana">Samsan Sadhana</a>
+      </div>
+    </div>
+    <div class="mmc">
+      <div class="mmc-h"><span>📚</span><span data-i18n="nav-books">Books</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="books">All Books</a>
+        <a href="#" data-page="books">21 Devi Sadhana</a>
+        <a href="#" data-page="books">Brahma Vidya</a>
+        <a href="#" data-page="books">Itar Yoni Sadhana</a>
+        <a href="#" data-page="books">Free eBooks</a>
+      </div>
+    </div>
+    <div class="mmc">
+      <div class="mmc-h"><span>🎓</span><span data-i18n="nav-courses">Courses</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="courses">All Courses</a>
+        <a href="#" data-page="courses">Sarp Vidya (3yr)</a>
+        <a href="#" data-page="courses">Tantra Diksha</a>
+        <a href="#" data-page="courses">Atharvaveda Kriyas</a>
+        <a href="#" data-page="courses">16 Sanskar Vidhi</a>
+      </div>
+    </div>
+  </div>
+  <div class="mmg2">
+    <div class="mmc">
+      <div class="mmc-h"><span>⚡</span><span data-i18n="nav-events">Events</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="events">All Events</a>
+        <a href="#" data-page="events">Navratri 2026</a>
+        <a href="#" data-page="events">Maha Yagna</a>
+        <a href="#" data-page="events">Sarp Vidya Camp</a>
+        <a href="#" data-page="events">Spiritual Camps</a>
+      </div>
+    </div>
+    <div class="mmc">
+      <div class="mmc-h"><span>🪔</span><span data-i18n="nav-diksha">Diksha</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="diksha">What is Diksha?</a>
+        <a href="#" data-page="diksha">Eligibility</a>
+        <a href="#" data-page="diksha">Levels of Initiation</a>
+        <a href="#" data-page="diksha">Apply for Diksha</a>
+        <a href="#" data-page="diksha">Code of Conduct</a>
+      </div>
+    </div>
+    <div class="mmc">
+      <div class="mmc-h"><span>🛍</span><span data-i18n="nav-shop">Shop</span></div>
+      <div class="mmc-links">
+        <a href="#" data-page="shop">All Products</a>
+        <a href="#" data-page="shop">Yantras</a>
+        <a href="#" data-page="shop">Rudraksha</a>
+        <a href="#" data-page="shop">Ritual Materials</a>
+        <a href="#" data-page="shop">Sacred Art</a>
+      </div>
+    </div>
+    <div class="mmc">
+      <div class="mmc-h"><span>📞</span>Contact</div>
+      <div class="mmc-links">
+        <a href="tel:8260437455">+91 82604 37455</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Borigumma, Hradali</a>
+        <a href="#">Odisha, India</a>
+      </div>
+    </div>
+  </div>
+  <button class="mm-close" id="mm-close" data-i18n="close-mandala">Close Mandala</button>
+</div>
+
+<!-- ════════ PAGE CONTAINER ════════ -->
+<div id="app"></div>
+
+<!-- ════════ FOOTER (shared) ════════ -->
+<footer id="site-footer">
+  <div class="foot-inner">
+    <div>
+      <div class="fbn" data-i18n="brand">Divya Jivan Siddha Ashram</div>
+      <div class="fbs" data-i18n="loc">Borigumma · Hradali · Odisha</div>
+      <div class="ftag" data-i18n="tagline">Preserving the ancient flame of Brahma Vidya</div>
+    </div>
+    <div>
+      <div class="fch">Pages</div>
+      <div class="flinks">
+        <a href="#" data-page="home" data-i18n="nav-home">Home</a>
+        <a href="#" data-page="about" data-i18n="nav-about">About</a>
+        <a href="#" data-page="sadhana" data-i18n="nav-sadhana">Sadhana</a>
+        <a href="#" data-page="events" data-i18n="nav-events">Events</a>
+      </div>
+    </div>
+    <div>
+      <div class="fch">More</div>
+      <div class="flinks">
+        <a href="#" data-page="diksha" data-i18n="nav-diksha">Diksha</a>
+        <a href="#" data-page="books" data-i18n="nav-books">Books</a>
+        <a href="#" data-page="courses" data-i18n="nav-courses">Courses</a>
+        <a href="#" data-page="shop" data-i18n="nav-shop">Shop</a>
+      </div>
+    </div>
+    <div>
+      <div class="fch">Contact</div>
+      <div class="flinks">
+        <a href="tel:8260437455">+91 82604 37455</a>
+        <a href="#">WhatsApp</a>
+        <a href="#">Borigumma, Hradali</a>
+        <a href="#">Odisha, India</a>
+      </div>
+    </div>
+  </div>
+  <div class="fbot">
+    <p class="fcopy">© 2025 Divya Jivan Siddha Ashram · All rights reserved</p>
+    <p class="fom">ॐ नमः शिवाय</p>
+  </div>
+</footer>
+
+<script>
+/* ═══════════════════════════════════════════
+   PAGE TEMPLATES
+═══════════════════════════════════════════ */
+const ARCH_BG = `<svg viewBox="0 0 500 650" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <path d="M60 650 L60 260 Q60 30 250 30 Q440 30 440 260 L440 650" stroke="rgba(196,169,107,.14)" stroke-width="1" fill="none"/>
+  <path d="M100 650 L100 270 Q100 80 250 80 Q400 80 400 270 L400 650" stroke="rgba(196,169,107,.07)" stroke-width=".6" fill="none"/>
+  <circle cx="250" cy="30" r="3" fill="rgba(196,169,107,.3)"/>
+</svg>`;
+
+const TICKER_HTML = `<div class="ticker"><div class="ttrack">
+  <span>Das Mahavidya <span class="sep">◆</span></span>
+  <span>Nav Durga Sadhana <span class="sep">◆</span></span>
+  <span>Vaishnav Diksha <span class="sep">◆</span></span>
+  <span>Sarp Vidya <span class="sep">◆</span></span>
+  <span>Atharvaveda Kriyas <span class="sep">◆</span></span>
+  <span>Samsan Sadhana <span class="sep">◆</span></span>
+  <span>Tantra Kat Healing <span class="sep">◆</span></span>
+  <span>Agni Tattva <span class="sep">◆</span></span>
+  <span>16 Sanskar Vidhi <span class="sep">◆</span></span>
+  <span>Das Mahavidya <span class="sep">◆</span></span>
+  <span>Nav Durga Sadhana <span class="sep">◆</span></span>
+  <span>Vaishnav Diksha <span class="sep">◆</span></span>
+  <span>Sarp Vidya <span class="sep">◆</span></span>
+  <span>Atharvaveda Kriyas <span class="sep">◆</span></span>
+  <span>Samsan Sadhana <span class="sep">◆</span></span>
+  <span>Tantra Kat Healing <span class="sep">◆</span></span>
+  <span>Agni Tattva <span class="sep">◆</span></span>
+  <span>16 Sanskar Vidhi <span class="sep">◆</span></span>
+</div></div>`;
+
+const PAGES = {
+
+/* ─── HOME ─── */
+home:`
+<section class="hero">
+  <svg class="hero-arch-bg" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <svg class="hero-radiate" viewBox="0 0 800 800" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="400" cy="400" r="380" stroke="rgba(196,169,107,.04)" stroke-width="1"/>
+    <circle cx="400" cy="400" r="300" stroke="rgba(196,169,107,.04)" stroke-width=".5"/>
+    <circle cx="400" cy="400" r="210" stroke="rgba(196,169,107,.05)" stroke-width=".5"/>
+    <g stroke="rgba(196,169,107,.035)" stroke-width=".5">
+      <line x1="400" y1="20" x2="400" y2="780"/><line x1="20" y1="400" x2="780" y2="400"/>
+      <line x1="130" y1="130" x2="670" y2="670"/><line x1="670" y1="130" x2="130" y2="670"/>
+    </g>
+  </svg>
+  <div class="hero-content">
+    <p class="h-eye">Borigumma · Hradali · Odisha</p>
+    <h1 class="h-title"><em>Divya</em> Jivan<br>Siddha Ashram</h1>
+    <div class="h-rule"></div>
+    <div class="h-tagwrap">
+      <span class="h-tag act">Preserving the ancient flame of Brahma Vidya</span>
+      <span class="h-tag">ब्रह्म विद्या की प्राचीन ज्वाला को संरक्षित करना</span>
+      <span class="h-tag">ବ୍ରହ୍ମ ବିଦ୍ୟାର ପ୍ରାଚୀନ ଜ୍ୟୋତି ଅଖଣ୍ଡ ରଖିବା</span>
+    </div>
+    <div class="h-btns">
+      <a href="#" class="btn-p" data-page="sadhana">Explore Sadhanas</a>
+      <a href="#" class="btn-g" data-page="diksha">Seek Diksha</a>
+    </div>
+  </div>
+  <div class="h-scroll"><span class="h-scroll-lbl">Scroll</span><div class="h-scroll-line"></div></div>
+</section>
+${TICKER_HTML}
+<section class="about-strip">
+  <div class="wrap">
+    <div class="two-col">
+      <div data-r>
+        <div class="about-frame">
+          <div class="about-frame-inner">
+            <div class="about-glyph">ॐ</div>
+            <div class="about-lbl">Guru Parampara</div>
+          </div>
+        </div>
+      </div>
+      <div data-r data-d="2">
+        <p class="eyebrow">The Living Lineage</p>
+        <h2 class="sh">Ancient roots.<br><em>Eternal flame.</em></h2>
+        <p class="sbody" style="max-width:50ch;margin-bottom:1.2rem;">Divya Jivan Siddha Ashram in Borigumma, Odisha, is a sanctuary where the unbroken Guru Parampara of Tantric and Vedic sciences continues to burn as brightly as it has for thousands of years.</p>
+        <p class="sbody" style="max-width:50ch;margin-bottom:2rem;">Through authentic Diksha, rare Sadhanas, and Vedic healing drawn from the Atharvaveda, seekers find not merely knowledge — but direct, living transmission.</p>
+        <a href="#" class="btn-g" data-page="about">Our Story</a>
+        <div class="stats-grid" data-r data-d="4">
+          <div class="stat"><div class="stat-n">10</div><div class="stat-l">Mahavidyas</div></div>
+          <div class="stat"><div class="stat-n">3yr</div><div class="stat-l">Sarp Vidya</div></div>
+          <div class="stat"><div class="stat-n">16</div><div class="stat-l">Sanskar Vidhi</div></div>
+          <div class="stat"><div class="stat-n">Nav</div><div class="stat-l">Durga Kriyas</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="sadh-sec">
+  <div class="wrap">
+    <div class="sadh-head">
+      <div><p class="eyebrow" data-r>Sacred Practices</p><h2 class="sh" data-r data-d="1">The Path of <em>Sadhana</em></h2></div>
+      <p class="slead" data-r data-d="2">Each Sadhana is a complete path — precise, time-honoured, and transmitted only through initiated practice.</p>
+    </div>
+    <div class="sadh-grid" data-r data-d="3">
+      <div class="sc"><div class="sc-num">01</div><span class="sc-ico">🔱</span><div class="sc-name">Das <em>Mahavidya</em></div><p class="sc-desc">Collective practice of the ten primary Tantric goddesses — the complete mandala of Shakti in her ten supreme wisdom forms.</p></div>
+      <div class="sc"><div class="sc-num">02</div><span class="sc-ico">🌙</span><div class="sc-name">Maa <em>Kali</em> Sadhana</div><p class="sc-desc">Night Sadhana and Full Siddhi Kriya for Pratyaksh Darshan — including secret applications and sacred mysteries of the dark mother.</p></div>
+      <div class="sc"><div class="sc-num">03</div><span class="sc-ico">🌸</span><div class="sc-name">Nav <em>Durga</em></div><p class="sc-desc">Focused one-day practices for each of the nine forms of Durga. Includes Pratyaksh Darshan and rapid siddhi attainment.</p></div>
+      <div class="sc"><div class="sc-num">04</div><span class="sc-ico">🔥</span><div class="sc-name">Agni <em>Tattva</em></div><p class="sc-desc">Fire element practice from the Atharvaveda — for destruction of karma, treatment of disease, and deep inner purification.</p></div>
+      <div class="sc"><div class="sc-num">05</div><span class="sc-ico">🪬</span><div class="sc-name"><em>Samsan</em> Sadhana</div><p class="sc-desc">Three-day cemetery practice for attaining rare results. Among the most potent and rarely transmitted Tantric methods.</p></div>
+      <div class="sc"><div class="sc-num">06</div><span class="sc-ico">🐍</span><div class="sc-name"><em>Sarp</em> Vidya</div><p class="sc-desc">Three-year course in ancient Naga science — rare and complete, transmitted through the living Guru lineage.</p></div>
+    </div>
+    <div style="margin-top:2.5rem;text-align:center;" data-r data-d="4"><a href="#" class="btn-g" data-page="sadhana">View All Sadhanas</a></div>
+  </div>
+</section>
+<section class="ev-sec">
+  <div class="wrap">
+    <div class="ev-layout">
+      <div>
+        <p class="eyebrow" data-r>Sacred Calendar</p>
+        <h2 class="sh" data-r data-d="1">Upcoming <em>Gatherings</em></h2>
+        <p class="slead" data-r data-d="2">Initiations, Sadhana camps, and healing sessions open to sincere seekers — by prior contact and blessing.</p>
+        <a href="tel:8260437455" class="btn-p" style="margin-top:2rem;display:inline-block;" data-r data-d="3">+91 82604 37455</a>
+      </div>
+      <div class="ev-list" data-r data-d="2">
+        <div class="evi"><div><div class="evi-day">19</div><div class="evi-mo">Mar '26</div></div><div><div class="evi-name">Navratri Sadhana Camp</div><div class="evi-sub">Nine days · Nav Durga · March 19–27, 2026</div></div><span class="tag tag-gold">Free</span></div>
+        <div class="evi"><div><div class="evi-day">26</div><div class="evi-mo">Sep '25</div></div><div><div class="evi-name">Sarp Vidya Gathering</div><div class="evi-sub">Full 3-year course in one sacred transmission</div></div><span class="tag tag-outline">Diksha</span></div>
+        <div class="evi"><div><div class="evi-day">◆</div><div class="evi-mo">Ongoing</div></div><div><div class="evi-name">Vaishnav Diksha</div><div class="evi-sub">Initiation ceremonies by appointment</div></div><span class="tag tag-outline">Initiation</span></div>
+        <div class="evi"><div><div class="evi-day">◆</div><div class="evi-mo">Ongoing</div></div><div><div class="evi-name">Tantra Kat &amp; Healing</div><div class="evi-sub">Black magic removal · Spiritual treatment</div></div><span class="tag tag-forest">Healing</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="books-sec">
+  <div class="wrap">
+    <p class="eyebrow" data-r>From the Library</p>
+    <h2 class="sh" data-r data-d="1">Sacred <em>Books</em></h2>
+    <div class="three-col" style="margin-top:2.5rem;">
+      <div class="book-card" data-r data-d="2"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">🔱</span><div class="book-ctitle">21 Devi Sadhana</div></div></div><div class="book-info"><div class="book-cat">Tantra · Shakti</div><div class="book-name">21 Devi Sadhana</div><div class="book-langs"><span class="blang">EN</span><span class="blang">हि</span></div></div></div>
+      <div class="book-card" data-r data-d="3"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">ॐ</span><div class="book-ctitle">Brahma Vidya</div></div></div><div class="book-info"><div class="book-cat">Vedic · Philosophy</div><div class="book-name">Brahma Vidya</div><div class="book-langs"><span class="blang">EN</span><span class="blang">हि</span><span class="blang">ଓ</span></div></div></div>
+      <div class="book-card" data-r data-d="4"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">🪬</span><div class="book-ctitle">Itar Yoni Sadhana</div></div></div><div class="book-info"><div class="book-cat">Esoteric · Advanced</div><div class="book-name">Itar Yoni Sadhana</div><div class="book-langs"><span class="blang">हि</span></div></div></div>
+    </div>
+    <div style="margin-top:2.5rem;text-align:center;" data-r data-d="5"><a href="#" class="btn-g" data-page="books">All Books</a></div>
+  </div>
+</section>
+<div class="diksha-cta">
+  <div class="dct-inner">
+    <span class="dct-ico">🪔</span>
+    <h2 class="dct-title" data-r>The flame awaits<br>the <em>worthy seeker.</em></h2>
+    <div class="dct-rule"></div>
+    <p class="dct-body" data-r data-d="1">Diksha is not a ceremony — it is a sacred contract between Guru and Shishya. If you feel the call of this ancient path, reach out. The Guru sees all who are ready.</p>
+    <div data-r data-d="2" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" class="btn-p" data-page="diksha">Apply for Diksha</a>
+      <a href="tel:8260437455" class="btn-g">Call the Ashram</a>
+    </div>
+  </div>
+</div>`,
+
+/* ─── ABOUT ─── */
+about:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">The Lineage</p>
+  <h1 class="ph-title"><em>About</em> the Ashram</h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="about-pg">
+  <div class="wrap">
+    <div class="guru-grid">
+      <div data-r>
+        <div class="guru-photo">
+          <div class="guru-placeholder">
+            <div class="guru-glyph">🙏</div>
+            <div class="guru-photo-lbl">Guruji · Lineage Holder</div>
+          </div>
+        </div>
+      </div>
+      <div data-r data-d="2">
+        <p class="eyebrow">Guruji</p>
+        <h2 class="sh">The <em>Living</em> Guru</h2>
+        <p class="sbody" style="margin-bottom:1rem;">The Ashram is led by its founder and lineage holder — a Tantric master initiated through the ancient Guru Parampara, practising and transmitting the sacred sciences of Atharvaveda and Tantra from Borigumma, Odisha.</p>
+        <p class="sbody" style="margin-bottom:1rem;">For decades, Guruji has preserved and transmitted rare Sadhanas — from Das Mahavidya to Sarp Vidya — ensuring these sacred sciences remain alive for sincere seekers across generations.</p>
+        <p class="sbody" style="margin-bottom:2rem;">His teachings draw equally from the ancient Tantric corpus and the Atharvaveda, offering practitioners a complete and authentic path to direct spiritual experience.</p>
+        <a href="tel:8260437455" class="btn-p">+91 82604 37455</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section style="background:var(--void);">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Guru Parampara</p>
+    <h2 class="sh" data-r data-d="1">The Unbroken <em>Lineage</em></h2>
+    <p class="slead" data-r data-d="2">From Guru to Shishya, the flame has passed without interruption since ancient times.</p>
+    <div class="timeline" data-r data-d="3">
+      <div class="timeline-item"><div class="t-year">Vedic</div><div><div class="t-label">Atharvaveda Origins</div><div class="t-desc">The root teachings — healing kriyas, protective mantras, and esoteric practices encoded in the fourth Veda, the foundation of all the Ashram's work.</div></div></div>
+      <div class="timeline-item"><div class="t-year">Tantric</div><div><div class="t-label">Tantric Transmission</div><div class="t-desc">The complete corpus of Shakti Sadhanas — Das Mahavidya, Samsan practice, Karna Pishacha, and Aghor Vidya — received through unbroken Guru succession.</div></div></div>
+      <div class="timeline-item"><div class="t-year">Naga</div><div><div class="t-label">Sarp Vidya Lineage</div><div class="t-desc">The ancient science of serpent wisdom — transmitted over three years, this rare Naga knowledge is preserved almost nowhere else in its complete form.</div></div></div>
+      <div class="timeline-item"><div class="t-year">Now</div><div><div class="t-label">Divya Jivan Siddha Ashram</div><div class="t-desc">The living continuation — Guruji transmits freely to all qualified seekers at Borigumma, Odisha. The flame does not diminish; it multiplies.</div></div></div>
+    </div>
+  </div>
+</section>
+<section class="philos-sec">
+  <div class="wrap">
+    <div class="two-col">
+      <div data-r>
+        <p class="eyebrow">Philosophy</p>
+        <div class="philos-quote">"The Guru is not a person — the Guru is the <em>living principle</em> of awakening itself."</div>
+        <div class="divider"></div>
+        <p class="sbody" style="max-width:48ch;">The Ashram's philosophy rests on one truth: that the divine is not distant. Through proper initiation and disciplined Sadhana, the seeker directly perceives what the scriptures describe. This is the Ashram's only mission.</p>
+      </div>
+      <div data-r data-d="2">
+        <p class="eyebrow">Mission &amp; Vision</p>
+        <h2 class="sh">Preserve. <em>Transmit.</em> Illuminate.</h2>
+        <p class="sbody" style="margin-bottom:1.2rem;">To preserve the ancient flame of Brahma Vidya in its complete, unaltered form — and to transmit it to every sincere seeker who arrives at the Guru's door, regardless of background or status.</p>
+        <p class="sbody" style="margin-bottom:2rem;">The vision is simple: that in every generation, there exist people who have received this knowledge directly, who carry it in their living experience, and who pass it on faithfully to the next.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="#" class="btn-p" data-page="diksha">Seek Initiation</a>
+          <a href="#" class="btn-g" data-page="sadhana">Explore Sadhanas</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>`,
+
+/* ─── SHOP ─── */
+shop:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">Sacred Items</p>
+  <h1 class="ph-title">The <em>Shop</em></h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="shop-pg">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Catalogue</p>
+    <h2 class="sh" data-r data-d="1">Sacred <em>Materials</em></h2>
+    <p class="slead" data-r data-d="2" style="margin-bottom:2.5rem;">All items are ritual-grade, sourced through authentic channels. To enquire or purchase, contact the Ashram directly.</p>
+    <div class="shop-filters" data-r data-d="3">
+      <button class="filter-btn on" data-filter="all">All Items</button>
+      <button class="filter-btn" data-filter="yantra">Yantras</button>
+      <button class="filter-btn" data-filter="rudraksha">Rudraksha</button>
+      <button class="filter-btn" data-filter="ritual">Ritual Items</button>
+      <button class="filter-btn" data-filter="art">Sacred Art</button>
+      <button class="filter-btn" data-filter="digital">Digital</button>
+    </div>
+    <div class="products-grid" data-r data-d="4">
+      <div class="prod-card" data-cat="yantra"><div class="prod-img">🔯</div><div class="prod-info"><div class="prod-cat">Yantra</div><div class="prod-name">Shri Yantra</div><div class="prod-note">Copper · Energised</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="yantra"><div class="prod-img">⚡</div><div class="prod-info"><div class="prod-cat">Yantra</div><div class="prod-name">Kali Yantra</div><div class="prod-note">Copper · Hand-etched</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="rudraksha"><div class="prod-img">🪬</div><div class="prod-info"><div class="prod-cat">Rudraksha</div><div class="prod-name">5 Mukhi Mala</div><div class="prod-note">108 beads · Authenticated</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="rudraksha"><div class="prod-img">🌿</div><div class="prod-info"><div class="prod-cat">Rudraksha</div><div class="prod-name">14 Mukhi Rudraksha</div><div class="prod-note">Single bead · Rare</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="ritual"><div class="prod-img">🪔</div><div class="prod-info"><div class="prod-cat">Ritual</div><div class="prod-name">Puja Samagri Set</div><div class="prod-note">Complete ritual kit</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="ritual"><div class="prod-img">🔔</div><div class="prod-info"><div class="prod-cat">Ritual</div><div class="prod-name">Ghanta &amp; Dorje</div><div class="prod-note">Brass · Hand-cast</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="art"><div class="prod-img">🎨</div><div class="prod-info"><div class="prod-cat">Sacred Art</div><div class="prod-name">Maa Kali Thangka</div><div class="prod-note">Hand-painted · Blessed</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+      <div class="prod-card" data-cat="digital"><div class="prod-img">📿</div><div class="prod-info"><div class="prod-cat">Digital</div><div class="prod-name">Sadhana Audio Pack</div><div class="prod-note">MP3 · Instant download</div><a href="tel:8260437455" class="btn-g">Enquire</a></div></div>
+    </div>
+    <div style="margin-top:3rem;padding:2rem;background:var(--smoke);border:.5px solid var(--gold-border);text-align:center;" data-r data-d="5">
+      <p class="eyebrow" style="margin-bottom:.5rem;">How to Order</p>
+      <p class="sbody" style="max-width:50ch;margin:0 auto 1.5rem;">All items are available by enquiry only. Contact the Ashram by phone or WhatsApp with your requirements. Delivery across India.</p>
+      <a href="tel:8260437455" class="btn-p">Call: +91 82604 37455</a>
+    </div>
+  </div>
+</section>`,
+
+/* ─── EVENTS ─── */
+events:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">Sacred Calendar</p>
+  <h1 class="ph-title">Events &amp; <em>Gatherings</em></h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="event-featured">
+  <div class="wrap">
+    <div class="ef-inner">
+      <div data-r>
+        <div class="ef-badge-wrap"><span class="tag tag-gold">Featured</span><span class="tag tag-outline">Free Entry</span></div>
+        <p class="eyebrow">March 19–27, 2026</p>
+        <h2 class="sh">Navratri <em>Sadhana</em> Camp</h2>
+        <p class="slead" style="margin-bottom:1.5rem;">Nine days of intensive Nav Durga practices — including Pratyaksh Darshan Sadhanas, group Havan, and Tantric initiation for qualified seekers.</p>
+        <p class="sbody" style="max-width:48ch;margin-bottom:2rem;">Each day dedicated to one form of the nine Durgas. Open to all sincere seekers. Food and accommodation available at the Ashram. Prior registration required.</p>
+        <div style="display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="tel:8260437455" class="btn-p">Register Now</a>
+          <a href="tel:8260437455" class="btn-g">Call for Details</a>
+        </div>
+      </div>
+      <div data-r data-d="2">
+        <div style="background:var(--forest2);border:.5px solid var(--gold-border);padding:2.5rem;border-radius:2px;">
+          <p class="eyebrow" style="margin-bottom:1.5rem;">Event Details</p>
+          <div style="display:flex;flex-direction:column;gap:1.2rem;">
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Dates</div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);">19–27 March 2026</div></div>
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Location</div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);">Divya Jivan Siddha Ashram<br>Borigumma, Odisha</div></div>
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Cost</div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--gold);">Free of Charge</div></div>
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Contact</div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);">+91 82604 37455</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="events-pg">
+  <div class="wrap">
+    <p class="eyebrow" data-r>All Events</p>
+    <h2 class="sh" data-r data-d="1">Full <em>Calendar</em></h2>
+    <div class="full-ev-list" data-r data-d="2">
+      <div class="full-ev"><div><div class="fev-day">19</div><div class="fev-mo">Mar '26</div></div><div><div class="fev-title">Navratri Sadhana Camp</div><div class="fev-loc">Ashram · Borigumma, Odisha</div><div class="fev-desc">Nine days of Nav Durga Sadhanas. Open to all sincere seekers. Free entry with prior registration.</div></div><span class="tag tag-gold">Free</span></div>
+      <div class="full-ev"><div><div class="fev-day">26</div><div class="fev-mo">Sep '25</div></div><div><div class="fev-title">Sarp Vidya Gathering</div><div class="fev-loc">Ashram · Borigumma, Odisha</div><div class="fev-desc">Full three-year Sarp Vidya course material transmitted in one sacred day-long gathering. By invitation only.</div></div><span class="tag tag-outline">Diksha</span></div>
+      <div class="full-ev"><div><div class="fev-day">◆</div><div class="fev-mo">Ongoing</div></div><div><div class="fev-title">Vaishnav Diksha Ceremony</div><div class="fev-loc">Ashram · By Appointment</div><div class="fev-desc">Initiation ceremonies held regularly for qualified seekers. Prior contact and eligibility assessment required.</div></div><span class="tag tag-outline">Initiation</span></div>
+      <div class="full-ev"><div><div class="fev-day">◆</div><div class="fev-mo">Ongoing</div></div><div><div class="fev-title">Tantra Kat &amp; Healing</div><div class="fev-loc">Ashram · By Appointment</div><div class="fev-desc">Black magic removal (Tantra Kat), Piliya Utar Kriya for jaundice, fever treatment, and spiritual healing sessions.</div></div><span class="tag tag-forest">Healing</span></div>
+      <div class="full-ev"><div><div class="fev-day">◆</div><div class="fev-mo">Navratri</div></div><div><div class="fev-title">Das Mahavidya Sadhana</div><div class="fev-loc">Ashram · Borigumma</div><div class="fev-desc">Collective practice of all ten Tantric goddesses during the auspicious Navratri period. One of the most powerful collective practices offered.</div></div><span class="tag tag-outline">Camp</span></div>
+      <div class="full-ev"><div><div class="fev-day">◆</div><div class="fev-mo">Ongoing</div></div><div><div class="fev-title">Masan Jagran &amp; Sulana</div><div class="fev-loc">Ashram · Advanced Seekers</div><div class="fev-desc">Three-day Kriya for the awakening of cemetery spirits. For advanced practitioners only, with prior initiation in the lineage.</div></div><span class="tag tag-outline">Advanced</span></div>
+    </div>
+  </div>
+</section>`,
+
+/* ─── DIKSHA ─── */
+diksha:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">Sacred Initiation</p>
+  <h1 class="ph-title">The Path of <em>Diksha</em></h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="diksha-pg">
+  <div class="wrap">
+    <div class="two-col">
+      <div data-r>
+        <p class="eyebrow">What is Diksha?</p>
+        <h2 class="sh">A sacred <em>covenant</em> between worlds.</h2>
+        <p class="sbody" style="margin-bottom:1.2rem;">Diksha is not a ritual or a ceremony — it is the transmission of living spiritual energy from Guru to Shishya. In one moment of true Diksha, decades of independent effort are transcended.</p>
+        <p class="sbody" style="margin-bottom:1.2rem;">The Guru does not give what the disciple does not already carry within. Diksha is the lighting of a flame that was always there, waiting for a living torch to ignite it.</p>
+        <p class="sbody" style="margin-bottom:2rem;">At Divya Jivan Siddha Ashram, Diksha is offered in several forms — from foundational Tantric initiation to advanced Vaishnav Diksha and the rare initiations of Sarp Vidya and Samsan practice.</p>
+        <a href="tel:8260437455" class="btn-p">Seek Diksha</a>
+      </div>
+      <div data-r data-d="2" style="background:var(--smoke);border:.5px solid var(--gold-border);padding:2.5rem;border-radius:2px;">
+        <p class="eyebrow" style="margin-bottom:1.5rem;">Eligibility</p>
+        <div style="display:flex;flex-direction:column;gap:1.2rem;">
+          <div style="display:flex;gap:1rem;"><span style="color:var(--gold);font-size:1.2rem;">✦</span><div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);margin-bottom:.3rem;">Sincere Intent</div><div class="sbody" style="font-size:var(--t-sm);">A genuine desire for spiritual growth — not mere curiosity or intellectual interest.</div></div></div>
+          <div style="display:flex;gap:1rem;"><span style="color:var(--gold);font-size:1.2rem;">✦</span><div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);margin-bottom:.3rem;">Moral Conduct</div><div class="sbody" style="font-size:var(--t-sm);">A life lived with basic ethical integrity. The Guru's grace cannot flow through a vessel that is not prepared.</div></div></div>
+          <div style="display:flex;gap:1rem;"><span style="color:var(--gold);font-size:1.2rem;">✦</span><div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);margin-bottom:.3rem;">Secrecy &amp; Respect</div><div class="sbody" style="font-size:var(--t-sm);">What is received must be honoured. Diksha is not a social credential — it is a living responsibility.</div></div></div>
+          <div style="display:flex;gap:1rem;"><span style="color:var(--gold);font-size:1.2rem;">✦</span><div><div style="font-family:var(--display);font-size:var(--t-md);color:var(--paper);margin-bottom:.3rem;">Guru's Blessing</div><div class="sbody" style="font-size:var(--t-sm);">Ultimately, the Guru determines readiness. All applications are considered; not all are accepted.</div></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:4rem;">
+      <p class="eyebrow" data-r>Levels of Initiation</p>
+      <h2 class="sh" data-r data-d="1">The Four <em>Thresholds</em></h2>
+      <div class="levels-grid" data-r data-d="2">
+        <div class="level-card"><div class="level-num">01</div><div class="level-name"><em>Tantra</em> Diksha</div><div class="level-req">Entry Level · Open to sincere seekers</div><div class="level-desc">Foundation initiation into the Tantric path. Receiving the seed mantra and the basic framework of Sadhana practice under the Guru's guidance.</div></div>
+        <div class="level-card"><div class="level-num">02</div><div class="level-name"><em>Vaishnav</em> Diksha</div><div class="level-req">Intermediate · By qualification</div><div class="level-desc">Initiation into the Vaishnav tradition — including specific deity mantras, puja procedures, and the deeper principles of devotional Sadhana.</div></div>
+        <div class="level-card"><div class="level-num">03</div><div class="level-name"><em>Shakti</em> Diksha</div><div class="level-req">Advanced · Prior initiation required</div><div class="level-desc">Direct initiation into the Shakti lineage — Das Mahavidya practices, Kali Sadhana, and the advanced Tantric corpus of the Ashram's tradition.</div></div>
+        <div class="level-card"><div class="level-num">04</div><div class="level-name"><em>Sarp</em> Vidya Diksha</div><div class="level-req">Rare · By Guru's direct invitation only</div><div class="level-desc">The rarest initiation offered — into the complete three-year Naga wisdom tradition. Given only to those the Guru identifies as bearing the necessary karma and capacity.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="diksha-form-sec">
+  <div class="wrap">
+    <div class="two-col">
+      <div data-r>
+        <p class="eyebrow">Application</p>
+        <h2 class="sh">Request <em>Diksha</em></h2>
+        <p class="slead" style="margin-bottom:1.5rem;">Submit your application below or call the Ashram directly. All applications are reviewed personally by Guruji.</p>
+        <p class="sbody" style="margin-bottom:1.5rem;">Please be honest and clear in your application. False or exaggerated information disqualifies seekers from consideration.</p>
+        <div style="padding:1.5rem;background:var(--forest2);border:.5px solid var(--gold-border);border-radius:2px;margin-top:1rem;">
+          <p style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.35em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.6rem;">Or Call Directly</p>
+          <p style="font-family:var(--display);font-size:var(--t-lg);color:var(--gold);">+91 82604 37455</p>
+        </div>
+      </div>
+      <div data-r data-d="2">
+        <form class="dform" onsubmit="return false;">
+          <div class="dform-group"><label>Full Name</label><input type="text" placeholder="Your name"></div>
+          <div class="dform-group"><label>Phone / WhatsApp</label><input type="tel" placeholder="+91 XXXXX XXXXX"></div>
+          <div class="dform-group"><label>Location</label><input type="text" placeholder="City, State, Country"></div>
+          <div class="dform-group"><label>Diksha Requested</label>
+            <select>
+              <option>Tantra Diksha (Foundation)</option>
+              <option>Vaishnav Diksha</option>
+              <option>Shakti Diksha</option>
+              <option>Sarp Vidya (if eligible)</option>
+              <option>Unsure — seeking guidance</option>
+            </select>
+          </div>
+          <div class="dform-group"><label>Your Spiritual Background</label><textarea placeholder="Briefly describe your current practice, any previous initiations, and what draws you to this path..."></textarea></div>
+          <a href="tel:8260437455" class="btn-p">Submit via WhatsApp</a>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>`,
+
+/* ─── BOOKS ─── */
+books:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">Ancient Knowledge</p>
+  <h1 class="ph-title">Sacred <em>Books</em></h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="books-featured">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Featured Work</p>
+    <h2 class="sh" data-r data-d="1">The <em>Flagship</em> Publication</h2>
+    <div class="bf-grid" data-r data-d="2">
+      <div>
+        <div class="bf-cover"><span class="bf-cover-ico">🔱</span></div>
+      </div>
+      <div>
+        <div style="display:flex;gap:.5rem;margin-bottom:1.2rem;flex-wrap:wrap;"><span class="tag tag-gold">Bestseller</span><span class="blang">EN</span><span class="blang">हि</span></div>
+        <p class="eyebrow">Tantra · Shakti · Complete Guide</p>
+        <h3 style="font-family:var(--display);font-size:clamp(2rem,5vw,3.5rem);font-weight:300;color:var(--paper);line-height:1.1;margin-bottom:1rem;">21 Devi <em>Sadhana</em></h3>
+        <p class="sbody" style="margin-bottom:1.5rem;">The most comprehensive guide to the twenty-one Devi Sadhanas of the Tantric tradition. Covering mantra, yantra, ritual procedure, and the esoteric principles behind each practice — authored directly from the living lineage of Divya Jivan Siddha Ashram.</p>
+        <p class="sbody" style="margin-bottom:2rem;">Includes guidance on prerequisites, common errors, and the deeper philosophical framework of Shakti worship as understood in the Ashram's tradition.</p>
+        <a href="tel:8260437455" class="btn-p">Enquire to Purchase</a>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="books-pg">
+  <div class="wrap">
+    <p class="eyebrow" data-r>All Books</p>
+    <h2 class="sh" data-r data-d="1">The Complete <em>Library</em></h2>
+    <div class="full-books-grid" data-r data-d="2">
+      <div class="book-card"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">🔱</span><div class="book-ctitle">21 Devi Sadhana</div></div></div><div class="book-info"><div class="book-cat">Tantra · Shakti</div><div class="book-name">21 Devi Sadhana</div><div class="book-langs" style="margin-bottom:.8rem;"><span class="blang">EN</span><span class="blang">हि</span></div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1rem;">Enquire</a></div></div>
+      <div class="book-card"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">ॐ</span><div class="book-ctitle">Brahma Vidya</div></div></div><div class="book-info"><div class="book-cat">Vedic · Philosophy</div><div class="book-name">Brahma Vidya</div><div class="book-langs" style="margin-bottom:.8rem;"><span class="blang">EN</span><span class="blang">हि</span><span class="blang">ଓ</span></div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1rem;">Enquire</a></div></div>
+      <div class="book-card"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">🪬</span><div class="book-ctitle">Itar Yoni Sadhana</div></div></div><div class="book-info"><div class="book-cat">Esoteric · Advanced</div><div class="book-name">Itar Yoni Sadhana</div><div class="book-langs" style="margin-bottom:.8rem;"><span class="blang">हि</span></div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1rem;">Enquire</a></div></div>
+      <div class="book-card"><div class="book-cover"><div class="book-cover-in"><span class="book-ico">📿</span><div class="book-ctitle">Sadhana Aur Sadhak</div></div></div><div class="book-info"><div class="book-cat">Practical · Guide</div><div class="book-name">Sadhana Aur Sadhak</div><div class="book-langs" style="margin-bottom:.8rem;"><span class="blang">हि</span></div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1rem;">Enquire</a></div></div>
+    </div>
+  </div>
+</section>
+<section class="free-sec">
+  <div class="wrap">
+    <p class="eyebrow" data-r>Free Resources</p>
+    <h2 class="sh" data-r data-d="1">Free <em>eBooks</em></h2>
+    <p class="slead" data-r data-d="2">Selected texts available freely — in the spirit of the Guru's teaching that wisdom must be accessible to all sincere seekers.</p>
+    <div class="free-grid" data-r data-d="3">
+      <div class="free-item"><div class="free-ico">📖</div><div class="free-title">Introduction to Tantra</div><div class="free-desc">A beginner's orientation to the Tantric path — its principles, its purpose, and how to approach it safely and authentically.</div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1.2rem;">Download Free</a></div>
+      <div class="free-item"><div class="free-ico">🔔</div><div class="free-title">Daily Sadhana Guide</div><div class="free-desc">A simple daily practice framework for beginners — morning ritual, mantra recitation, and evening meditation suitable for all levels.</div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1.2rem;">Download Free</a></div>
+      <div class="free-item"><div class="free-ico">🌿</div><div class="free-title">Atharvaveda Healing Prayers</div><div class="free-desc">Selected healing mantras from the Atharvaveda with pronunciation guide and usage instructions for common ailments and protection.</div><a href="tel:8260437455" class="btn-g" style="font-size:.65rem;padding:.55rem 1.2rem;">Download Free</a></div>
+    </div>
+  </div>
+</section>`,
+
+/* ─── COURSES ─── */
+courses:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">Sacred Education</p>
+  <h1 class="ph-title">Courses &amp; <em>Vidya</em></h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="course-flagship">
+  <div class="wrap">
+    <div class="cf-inner">
+      <div data-r>
+        <div class="cf-badge">Flagship Course</div>
+        <div class="cf-duration">Three-Year Programme · Ancient Naga Science</div>
+        <h2 class="sh" style="font-size:clamp(2.5rem,6vw,5rem);">Sarp <em>Vidya</em></h2>
+        <p class="slead" style="margin-bottom:1.5rem;">The most comprehensive and rare course offered by the Ashram — a complete three-year transmission of the ancient science of serpent wisdom, available almost nowhere else in its complete form.</p>
+        <p class="sbody" style="max-width:52ch;margin-bottom:2rem;">Covering Naga mantra, serpent deity Sadhana, healing through Sarp Vidya, and the deep metaphysical principles of the Naga tradition. Transmitted directly by Guruji through the living lineage.</p>
+        <div class="cf-meta"><span class="tag tag-gold">3 Years</span><span class="tag tag-outline">Advanced</span><span class="tag tag-forest">By Invitation</span><span class="tag tag-forest">EN · हि · ଓ</span></div>
+        <div style="margin-top:2rem;display:flex;gap:1rem;flex-wrap:wrap;">
+          <a href="tel:8260437455" class="btn-p">Enquire for Admission</a>
+          <a href="#" data-page="diksha" class="btn-g">Apply for Diksha First</a>
+        </div>
+      </div>
+      <div data-r data-d="2">
+        <div style="background:var(--forest2);border:.5px solid var(--gold-border);padding:2.5rem;border-radius:2px;">
+          <p class="eyebrow" style="margin-bottom:1.5rem;">Course Structure</p>
+          <div style="display:flex;flex-direction:column;gap:1.2rem;">
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Year One</div><div class="sbody" style="font-size:var(--t-sm);">Foundation — Naga mantra, serpent deity initiation, basic Sarp Vidya kriyas and healing protocols.</div></div>
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Year Two</div><div class="sbody" style="font-size:var(--t-sm);">Intermediate — Advanced Naga Sadhanas, serpent dream practices, and the metaphysical corpus of the Naga tradition.</div></div>
+            <div><div style="font-family:var(--sc);font-size:var(--t-xs);letter-spacing:.3em;text-transform:uppercase;color:var(--gold-lo);margin-bottom:.3rem;">Year Three</div><div class="sbody" style="font-size:var(--t-sm);">Completion — Full transmission of the complete Sarp Vidya corpus. Qualification to teach the tradition.</div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="courses-pg">
+  <div class="wrap">
+    <p class="eyebrow" data-r>All Courses</p>
+    <h2 class="sh" data-r data-d="1">Paths of <em>Vidya</em></h2>
+    <div class="courses-grid" data-r data-d="2">
+      <div class="course-card" data-glyph="🔱"><div class="cc-badge">Initiation</div><div class="cc-name">Tantra <em>Vidya</em> &amp; Diksha</div><div class="cc-desc">Complete initiation into Tantra — Sabar Mantra, Agama practices, Aghor and Karna Pishacha vidyas for qualified seekers. Ongoing enrolment.</div><div class="cc-meta"><span class="tag tag-outline">Ongoing</span><span class="tag tag-forest">All Levels</span></div><a href="tel:8260437455" class="cc-link">Enquire</a></div>
+      <div class="course-card" data-glyph="🕉"><div class="cc-badge">Vedic</div><div class="cc-name">Atharvaveda <em>Healing</em> Kriyas</div><div class="cc-desc">Specific Vedic prayers and kriyas from the Atharvaveda for longevity, wealth, protection, safe childbirth, national welfare, and freedom from disease.</div><div class="cc-meta"><span class="tag tag-outline">Short Course</span><span class="tag tag-forest">All Levels</span></div><a href="tel:8260437455" class="cc-link">Enquire</a></div>
+      <div class="course-card" data-glyph="✦"><div class="cc-badge">Life Rituals</div><div class="cc-name">16 <em>Sanskar</em> Vidhi</div><div class="cc-desc">Complete instruction in all sixteen life-cycle rites performed through authentic Tantric methods — from birth to death, each Sanskar as prescribed in the tradition.</div><div class="cc-meta"><span class="tag tag-outline">Ongoing</span><span class="tag tag-forest">Intermediate</span></div><a href="tel:8260437455" class="cc-link">Enquire</a></div>
+      <div class="course-card" data-glyph="🪔"><div class="cc-badge">Vaishnav</div><div class="cc-name">Vaishnav <em>Diksha</em> Course</div><div class="cc-desc">Complete Vaishnav initiation programme — deity mantra, puja procedures, and the deeper principles of Bhakti and Vaishnav Sadhana from the lineage.</div><div class="cc-meta"><span class="tag tag-outline">Ongoing</span><span class="tag tag-forest">Beginner+</span></div><a href="tel:8260437455" class="cc-link">Enquire</a></div>
+    </div>
+  </div>
+</section>`,
+
+/* ─── SADHANA ─── */
+sadhana:`
+<div class="page-hero">
+  <svg class="ph-arch" viewBox="0 0 500 650" fill="none">${ARCH_BG}</svg>
+  <p class="ph-eye">Sacred Practices</p>
+  <h1 class="ph-title">The World of <em>Sadhana</em></h1>
+  <div class="ph-rule"></div>
+</div>
+${TICKER_HTML}
+<section class="sadhana-pg">
+  <div class="wrap">
+    <p class="eyebrow" data-r>All Practices</p>
+    <h2 class="sh" data-r data-d="1">The Complete <em>Library</em></h2>
+    <p class="slead" data-r data-d="2" style="margin-bottom:2.5rem;">Every Sadhana listed here is transmitted through proper Diksha. Contact the Ashram before attempting any advanced practice.</p>
+    <div class="sadh-filters" data-r data-d="3">
+      <button class="filter-btn on" data-filter="all">All Sadhanas</button>
+      <button class="filter-btn" data-filter="mahavidya">Mahavidya</button>
+      <button class="filter-btn" data-filter="durga">Nav Durga</button>
+      <button class="filter-btn" data-filter="vedic">Vedic</button>
+      <button class="filter-btn" data-filter="healing">Healing</button>
+      <button class="filter-btn" data-filter="advanced">Advanced</button>
+    </div>
+    <div class="full-sadh-grid" data-r data-d="4">
+      <div class="sadh-card" data-cat="mahavidya"><span class="sadh-ico">🔱</span><div class="sadh-name">Das <em>Mahavidya</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-gold">Collective</span><span class="tag tag-outline">Navratri</span></div><div class="sadh-desc">Collective practice of all ten primary Tantric goddesses — the complete mandala of Shakti in her ten supreme forms of wisdom and power.</div></div>
+      <div class="sadh-card" data-cat="mahavidya"><span class="sadh-ico">🌙</span><div class="sadh-name">Maa <em>Kali</em> Pratyaksh Sadhana</div><div class="sadh-meta"><span class="tag tag-outline">Night Sadhana</span><span class="tag tag-outline">Advanced</span></div><div class="sadh-desc">Night Sadhana and Full Siddhi Kriya for direct vision of Maa Kali — including secret applications and sacred mysteries of the dark mother.</div></div>
+      <div class="sadh-card" data-cat="mahavidya"><span class="sadh-ico">⚔️</span><div class="sadh-name">Maa <em>Baglamukhi</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-outline">Victory</span><span class="tag tag-outline">Protection</span></div><div class="sadh-desc">Sadhana of the paralyzing goddess — for victory over enemies, legal protection, and power in speech and argument.</div></div>
+      <div class="sadh-card" data-cat="durga"><span class="sadh-ico">🌸</span><div class="sadh-name">Maa <em>Shailputri</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-gold">1-Day Siddhi</span><span class="tag tag-outline">Day 1</span></div><div class="sadh-desc">First form of Nav Durga. Focused practice for achieving Pratyaksh Darshan in one day. Performed on the first day of Navratri.</div></div>
+      <div class="sadh-card" data-cat="durga"><span class="sadh-ico">✨</span><div class="sadh-name">Maa <em>Brahmacharini</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-outline">Tapasya</span><span class="tag tag-outline">Day 2</span></div><div class="sadh-desc">Second form of Nav Durga — the ascetic. Sadhana for the awakening of spiritual discipline and the power of tapasya.</div></div>
+      <div class="sadh-card" data-cat="durga"><span class="sadh-ico">🌙</span><div class="sadh-name">Maa <em>Katyayani</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-gold">1-Day Siddhi</span><span class="tag tag-outline">Day 6</span></div><div class="sadh-desc">Sixth Durga — the warrior goddess. Noted for achieving complete Siddhi in one day of focused practice during Navratri.</div></div>
+      <div class="sadh-card" data-cat="vedic"><span class="sadh-ico">🔥</span><div class="sadh-name">Agni <em>Tattva</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-outline">Vedic</span><span class="tag tag-outline">Purification</span></div><div class="sadh-desc">Fire element practice from the Atharvaveda. For destruction of accumulated karma, treatment of disease, and deep inner and outer purification.</div></div>
+      <div class="sadh-card" data-cat="vedic"><span class="sadh-ico">🕊️</span><div class="sadh-name">Brahman &amp; <em>Atman</em> Vidya</div><div class="sadh-meta"><span class="tag tag-outline">Vedic</span><span class="tag tag-outline">Philosophy</span></div><div class="sadh-desc">Instruction on the nature of Brahman and Atman through the Vedic understanding of the Ashram's tradition — direct and experiential, not merely philosophical.</div></div>
+      <div class="sadh-card" data-cat="healing"><span class="sadh-ico">💊</span><div class="sadh-name">Piliya Utar <em>Kriya</em></div><div class="sadh-meta"><span class="tag tag-forest">Healing</span><span class="tag tag-outline">Jaundice</span></div><div class="sadh-desc">Specific Tantric ritual for the treatment of jaundice (Piliya). A practical healing application from the Ashram's Atharvaveda tradition.</div></div>
+      <div class="sadh-card" data-cat="healing"><span class="sadh-ico">🛡️</span><div class="sadh-name">Tantra <em>Kat</em></div><div class="sadh-meta"><span class="tag tag-forest">Protection</span><span class="tag tag-outline">Black Magic</span></div><div class="sadh-desc">The removal of black magic (kala jadu), identification of enemies, and protection rituals. A powerful practical application of Tantric science.</div></div>
+      <div class="sadh-card adv" data-cat="advanced"><span class="sadh-warn">⚠ Advanced — Initiation Required</span><span class="sadh-ico">🪬</span><div class="sadh-name"><em>Samsan</em> Sadhana</div><div class="sadh-meta"><span class="tag tag-outline">3-Day</span><span class="tag tag-outline">Cemetery</span></div><div class="sadh-desc">Three-day cemetery practice for attaining specific rare results. Among the most potent and rarely transmitted methods of the Tantric tradition.</div></div>
+      <div class="sadh-card adv" data-cat="advanced"><span class="sadh-warn">⚠ Advanced — Initiation Required</span><span class="sadh-ico">👂</span><div class="sadh-name">Karna <em>Pishacha</em> Vidya</div><div class="sadh-meta"><span class="tag tag-outline">Rare</span><span class="tag tag-outline">Esoteric</span></div><div class="sadh-desc">The esoteric science of spirit-hearing — a rare and advanced Tantric vidya transmitted only through direct Guru initiation in this lineage.</div></div>
+    </div>
+  </div>
+</section>
+<div class="sadh-cta-band">
+  <div class="wrap" style="text-align:center;padding-top:4rem;padding-bottom:4rem;">
+    <p class="eyebrow" data-r style="margin-bottom:.5rem;">Begin Your Practice</p>
+    <h2 style="font-family:var(--display);font-size:clamp(2rem,5vw,4rem);font-weight:300;color:var(--paper);margin-bottom:1.5rem;" data-r data-d="1">Every Sadhana begins with a <em>single step.</em></h2>
+    <div data-r data-d="2" style="display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;">
+      <a href="#" data-page="diksha" class="btn-p">Seek Initiation</a>
+      <a href="tel:8260437455" class="btn-g">Call the Ashram</a>
+    </div>
+  </div>
+</div>`
+
+}; // end PAGES
+
+/* ═══════════════════════════════════════════
+   ROUTER
+═══════════════════════════════════════════ */
+let currentPage = 'home';
+let lang = localStorage.getItem('diya-lang') || 'en';
+
+function navigate(page){
+  if(page===currentPage) return closeMM();
+  closeMM();
+  const app=document.getElementById('app');
+  const veil=document.getElementById('veil');
+  veil.style.opacity='1';
+  veil.style.pointerEvents='all';
+  setTimeout(()=>{
+    currentPage=page;
+    app.innerHTML = PAGES[page]||PAGES.home;
+    window.scrollTo(0,0);
+    initPageBehaviours();
+    applyLang(lang);
+    veil.style.opacity='0';
+    veil.style.pointerEvents='none';
+    // mark menu links
+    document.querySelectorAll('.mmc-links a[data-page]').forEach(a=>{
+      a.classList.toggle('cur',a.dataset.page===page);
+    });
+  },420);
+}
+
+/* ═══════════════════════════════════════════
+   LOADER
+═══════════════════════════════════════════ */
+function initLoader(){
+  const ldr=document.getElementById('loader');
+  const bar=document.getElementById('lbar-f');
+  const skip=document.getElementById('lskip');
+  setTimeout(()=>{bar.style.width='100%';},80);
+  function openDoors(){
+    ldr.querySelector('.loader-mark').style.opacity='0';
+    ldr.querySelector('.loader-mark').style.transform='scale(.95)';
+    ldr.querySelector('.loader-mark').style.transition='opacity .4s,transform .4s';
+    setTimeout(()=>{
+      ldr.classList.add('doors-open');
+      setTimeout(()=>{
+        ldr.classList.add('hidden');
+        setTimeout(()=>ldr.style.display='none',650);
+      },1150);
+    },350);
+  }
+  setTimeout(openDoors,3300);
+  skip.addEventListener('click',openDoors);
+}
+
+/* ═══════════════════════════════════════════
+   CURSOR
+═══════════════════════════════════════════ */
+function initCursor(){
+  const dot=document.getElementById('cdot');
+  const ring=document.getElementById('cring');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    mx=e.clientX;my=e.clientY;
+    dot.style.transform=`translate(${mx}px,${my}px) translate(-50%,-50%)`;
+  });
+  (function lag(){
+    rx+=(mx-rx)*.1;ry+=(my-ry)*.1;
+    ring.style.transform=`translate(${rx}px,${ry}px) translate(-50%,-50%)`;
+    requestAnimationFrame(lag);
+  })();
+  document.addEventListener('mouseover',e=>{
+    if(e.target.closest('a,button,.sc,.book-card,.prod-card,.sadh-card,.course-card,.evi,.full-ev,.level-card,.free-item'))
+      dot.classList.add('big');
+    else dot.classList.remove('big');
+  });
+}
+
+/* ═══════════════════════════════════════════
+   NAV
+═══════════════════════════════════════════ */
+function initNav(){
+  const nav=document.getElementById('nav');
+  window.addEventListener('scroll',()=>nav.classList.toggle('s',window.scrollY>55),{passive:true});
+}
+
+/* ═══════════════════════════════════════════
+   MEGA MENU
+═══════════════════════════════════════════ */
+function openMM(){document.getElementById('mm').classList.add('open');document.getElementById('mbtn').classList.add('open');document.body.style.overflow='hidden';}
+function closeMM(){document.getElementById('mm').classList.remove('open');document.getElementById('mbtn').classList.remove('open');document.body.style.overflow='';}
+
+function initMM(){
+  document.getElementById('mbtn').addEventListener('click',()=>{
+    document.getElementById('mm').classList.contains('open')?closeMM():openMM();
+  });
+  document.getElementById('mm-close').addEventListener('click',closeMM);
+  document.getElementById('mm').addEventListener('click',e=>{if(e.target===document.getElementById('mm'))closeMM();});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMM();});
+}
+
+/* ═══════════════════════════════════════════
+   SCROLL REVEAL
+═══════════════════════════════════════════ */
+function initReveal(){
+  const els=document.querySelectorAll('[data-r]');
+  if(!els.length)return;
+  const ro=new IntersectionObserver(en=>{en.forEach(e=>{if(e.isIntersecting)e.target.classList.add('on');});},{threshold:.1});
+  els.forEach(el=>ro.observe(el));
+}
+
+/* ═══════════════════════════════════════════
+   PAGE-LEVEL BEHAVIOURS (called after each route)
+═══════════════════════════════════════════ */
+function initPageBehaviours(){
+  initReveal();
+  // Page links
+  document.querySelectorAll('[data-page]').forEach(el=>{
+    el.addEventListener('click',e=>{
+      if(el.tagName==='A'||el.tagName==='BUTTON') e.preventDefault();
+      navigate(el.dataset.page);
+    });
+  });
+  // Tagline cycling (home only)
+  const tags=document.querySelectorAll('.h-tag');
+  if(tags.length){
+    let ti=0;
+    setInterval(()=>{
+      tags[ti].classList.remove('act');
+      ti=(ti+1)%tags.length;
+      tags[ti].classList.add('act');
+    },3800);
+  }
+  // Shop & sadhana filter buttons
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click',()=>{
+      btn.closest('.shop-filters,.sadh-filters').querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('on'));
+      btn.classList.add('on');
+      const f=btn.dataset.filter;
+      document.querySelectorAll('[data-cat]').forEach(card=>{
+        card.style.display=(f==='all'||card.dataset.cat===f)?'':'none';
+      });
+    });
+  });
+}
+
+/* ═══════════════════════════════════════════
+   i18n
+═══════════════════════════════════════════ */
+const I18N={
+  en:{'brand':'Divya Jivan Siddha Ashram','tagline':'Preserving the ancient flame of Brahma Vidya','loc':'Borigumma · Hradali · Odisha','nav-home':'Home','nav-about':'About','nav-shop':'Shop','nav-events':'Events','nav-diksha':'Diksha','nav-books':'Books','nav-courses':'Courses','nav-sadhana':'Sadhana','close-mandala':'Close Mandala'},
+  hi:{'brand':'दिव्य जीवन सिद्ध आश्रम','tagline':'ब्रह्म विद्या की प्राचीन ज्वाला को संरक्षित करना','loc':'बोरीगुम्मा · हृदली · ओडिशा','nav-home':'होम','nav-about':'परिचय','nav-shop':'दुकान','nav-events':'आयोजन','nav-diksha':'दीक्षा','nav-books':'पुस्तकें','nav-courses':'पाठ्यक्रम','nav-sadhana':'साधना','close-mandala':'मंडल बंद करें'},
+  od:{'brand':'ଦିବ୍ୟ ଜୀବନ ସିଦ୍ଧ ଆଶ୍ରମ','tagline':'ବ୍ରହ୍ମ ବିଦ୍ୟାର ପ୍ରାଚୀନ ଜ୍ୟୋତି ଅଖଣ୍ଡ ରଖିବା','loc':'ବୋରୀଗୁମ୍ମା · ହ୍ରଦଲି · ଓଡ଼ିଶା','nav-home':'ଘର','nav-about':'ବିଷୟରେ','nav-shop':'ଦୋକାନ','nav-events':'ଇଭେଣ୍ଟ','nav-diksha':'ଦୀକ୍ଷା','nav-books':'ପୁସ୍ତକ','nav-courses':'ପାଠ୍ୟକ୍ରମ','nav-sadhana':'ସାଧନା','close-mandala':'ମଣ୍ଡଳ ବନ୍ଦ କର'}
+};
+
+function applyLang(l){
+  lang=l;localStorage.setItem('diya-lang',l);
+  const t=I18N[l]||I18N.en;
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const k=el.dataset.i18n;if(t[k])el.textContent=t[k];});
+  document.querySelectorAll('.lb').forEach(b=>b.classList.toggle('on',b.dataset.lang===l));
+  document.querySelectorAll('.mm-lang a').forEach(a=>a.classList.toggle('on',a.dataset.lang===l));
+}
+
+/* ═══════════════════════════════════════════
+   INIT
+═══════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded',()=>{
+  // Veil fade in
+  const veil=document.getElementById('veil');
+  setTimeout(()=>{veil.style.opacity='0';veil.style.pointerEvents='none';},60);
+
+  initLoader();
+  initCursor();
+  initNav();
+  initMM();
+
+  // Global nav links (logo, footer, mm)
+  document.querySelectorAll('[data-page]').forEach(el=>{
+    el.addEventListener('click',e=>{
+      if(el.tagName==='A'||el.tagName==='BUTTON') e.preventDefault();
+      navigate(el.dataset.page);
+    });
+  });
+
+  // Language switcher (nav + mm)
+  document.querySelectorAll('.lb,.mm-lang a').forEach(b=>{
+    b.addEventListener('click',e=>{
+      e.preventDefault();
+      applyLang(b.dataset.lang);
+    });
+  });
+
+  // Load home page
+  navigate('home');
+  applyLang(lang);
+});
+</script>
+</body>
+</html>

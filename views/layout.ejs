@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <%- include('partials/head') %>
+</head>
+<body>
+    <%- include('partials/loader') %>
+<div id="veil"></div>
+    <%- include('partials/cursor') %>
+    <%- include('partials/nav') %>
+    <div id="app">
+        <%- include('pages/' + page) %>
+    </div>
+    <%- include('partials/arch_bg') %>
+    <%- include('partials/ticker') %>
+    <%- include('partials/footer') %>
+    <!-- Global pages definition injected by server-side rendering -->
+    <script>
+        const PAGES = <%- typeof pages !== 'undefined' ? JSON.stringify(pages) : '{}' %>;
+    </script>
+    <script src="/js/app.js"></script>
+</body>
+</html>
